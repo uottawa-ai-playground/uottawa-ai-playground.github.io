@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest identifier="_60R5qFRu1GF" version="1.0" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+    <lom xmlns="http://www.imsglobal.org/xsd/imsmd_rootv1p2p1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd">
+      <general>
+        <title>
+          <langstring xml:lang="x-none">M1.1</langstring>
+        </title>
+      </general>
+      <lifecycle>
+        <version>
+          <langstring xml:lang="x-none">1</langstring>
+        </version>
+        <status>
+          <source>
+            <langstring xml:lang="x-none">LOMv1.0</langstring>
+          </source>
+          <value>
+            <langstring xml:lang="x-none">Final</langstring>
+          </value>
+        </status>
+      </lifecycle>
+      <metametadata>
+        <metadatascheme>ADL SCORM 1.2</metadatascheme>
+      </metametadata>
+      <educational>
+        <typicallearningtime>
+          <datetime>PT0H0M0S</datetime>
+        </typicallearningtime>
+      </educational>
+      <rights>
+        <cost>
+          <source>
+            <langstring xml:lang="x-none">LOMv1.0</langstring>
+          </source>
+          <value>
+            <langstring xml:lang="x-none">yes</langstring>
+          </value>
+        </cost>
+        <copyrightandotherrestrictions>
+          <source>
+            <langstring xml:lang="x-none">LOMv1.0</langstring>
+          </source>
+          <value>
+            <langstring xml:lang="x-none">yes</langstring>
+          </value>
+        </copyrightandotherrestrictions>
+      </rights>
+    </lom>
+  </metadata>
+  <organizations default="M1.1_ORG">
+    <organization identifier="M1.1_ORG">
+      <title>M1.1</title>
+      <item identifier="AI_Playground_SCO" isvisible="true" identifierref="__60R5qFRu1GF_RES">
+        <title>M1.1</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="__60R5qFRu1GF_RES" type="webcontent" href="index_lms.html" adlcp:scormtype="sco">
+      <file href="story_content/thumbnail.jpg" />
+      <file href="story_content/5no7nxMqqwZ.js" />
+      <file href="mobile/6d5LyN1VcRp.png" />
+      <file href="story_content/5yZiRK7ULjy_44100_48_0.mp3" />
+      <file href="mobile/5e5homcKAYv_P_0_0_319_260.png" />
+      <file href="story_content/6NtjTh4fXK7_44100_48_0.mp3" />
+      <file href="mobile/5kPf4LrCxF2.png" />
+      <file href="mobile/6W8KqXFZnzg.jpg" />
+      <file href="mobile/5Wotwh5551T_P_32_31_526_537.png" />
+      <file href="mobile/5aP4OVyB91R.jpg" />
+      <file href="story_content/5cfPsKwjgDm_44100_48_0.mp3" />
+      <file href="mobile/5Wotwh5551T_P_41_32_511_525.png" />
+      <file href="story_content/5WwvwIPV1CE_44100_48_0.mp3" />
+      <file href="mobile/5Wotwh5551T.png" />
+      <file href="story_content/6rgi7yWgA2N_44100_48_0.mp3" />
+      <file href="mobile/5aAaUACXt4X.png" />
+      <file href="mobile/5ov8vOKvULn.png" />
+      <file href="story_content/6mh9FtCmmxu_44100_48_0.mp3" />
+      <file href="mobile/5ycAf2i9noF.png" />
+      <file href="story_content/5acQD7vwads_44100_48_0.mp3" />
+      <file href="story_content/mouse_1d8f9edc-d5d6-4ee6-9296-d87d258204b1.png" />
+      <file href="story_content/Effect1_click_0_0.png" />
+      <file href="story_content/Effect1_click_0_1.png" />
+      <file href="story_content/Effect1_click_0_2.png" />
+      <file href="story_content/Effect1_click_0_3.png" />
+      <file href="story_content/Effect1_click_0_4.png" />
+      <file href="story_content/Effect1_click_0_5.png" />
+      <file href="meta.xml" />
+      <file href="mobile/6hSqPMjuKVG.png" />
+      <file href="story_content/triggers.js" />
+      <file href="story_content/user.js" />
+      <file href="mobile/Shape6AZOy1BtKiF.png" />
+      <file href="mobile/Shape6DYEISdHjh3.png" />
+      <file href="mobile/Shape5WZsV4TI29g.png" />
+      <file href="mobile/Shape5cQVPJoYQnD.png" />
+      <file href="html5/data/css/output.min.css" />
+      <file href="html5/data/js/5cf7bbr3QbM.js" />
+      <file href="html5/data/js/5dIMlGUrvBH.js" />
+      <file href="html5/data/js/5iybx7RerAT.js" />
+      <file href="html5/data/js/5jeylRCdAEH.js" />
+      <file href="html5/data/js/5m4zxxFy7Ao.js" />
+      <file href="html5/data/js/5poLDFKlkCj.js" />
+      <file href="html5/data/js/5xw11jWWxin.js" />
+      <file href="html5/data/js/5ZvMkR8IUbq.js" />
+      <file href="html5/data/js/6GAJBiQ0QHe.js" />
+      <file href="html5/data/js/6Jui9kAA4OK.js" />
+      <file href="html5/data/js/6LnIaTvoARE.js" />
+      <file href="html5/data/js/6Wx6YpqGVdq.js" />
+      <file href="html5/data/js/6YbDr8XsLWz.js" />
+      <file href="html5/data/js/6Zce73WfQ41.js" />
+      <file href="html5/data/js/data.js" />
+      <file href="html5/data/js/frame.js" />
+      <file href="html5/data/js/paths.js" />
+      <file href="html5/lib/scripts/bootstrapper.min.js" />
+      <file href="html5/lib/scripts/frame.desktop.min.js" />
+      <file href="html5/lib/scripts/frame.mobile.min.js" />
+      <file href="html5/lib/scripts/slides.min.js" />
+      <file href="html5/lib/stylesheets/desktop.min.css" />
+      <file href="html5/lib/stylesheets/mobile.min.css" />
+      <file href="html5/lib/stylesheets/mobile-fonts/open-sans-bold.woff" />
+      <file href="html5/lib/stylesheets/mobile-fonts/open-sans-light.woff" />
+      <file href="html5/lib/stylesheets/mobile-fonts/open-sans-regular.woff" />
+      <file href="analytics-frame.html" />
+      <file href="story.html" />
+      <file href="index_lms.html" />
+      <file href="lms/AICCComm.html" />
+      <file href="lms/blank.html" />
+      <file href="lms/browsersniff.js" />
+      <file href="lms/goodbye.html" />
+      <file href="lms/scormdriver.js" />
+    </resource>
+  </resources>
+</manifest>
