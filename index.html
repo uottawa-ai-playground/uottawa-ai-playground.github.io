@@ -12,9 +12,10 @@
 <!--
   HOW TO UPDATE THIS SITE
   All content lives in the JSON block <script id="pg-data"> near the bottom of this file.
-  - New workshop materials: put the PDF in workshops/w8/ and add an entry to "workshops" with its "materials"
-    ({"kind": "Slides" or "Notebook", "title", "url": "workshops/w8/file.pdf" or an https:// link, "note"}).
-  - Upcoming dated session: add {"id","title","date" (YYYY-MM-DD),"time","location","registerUrl"} to "sessions".
+  - New workshop: add an entry to "workshops" with "title", "date" (YYYY-MM-DD), "time", "location" and "materials"
+    ({"kind": "Slides" or "Notebook", "title", "url": "workshops/w8/file.pdf" or an https:// link, "note"}); put PDFs in workshops/w8/.
+    A workshop whose date has not passed shows under Upcoming sessions and as Next workshop on the home page.
+  - Other dated session (outside the numbered series): add {"id","title","date","time","location","registerUrl"} to "sessions".
   - New module activity: unzip the Storyline SCORM export into activities/<folder>/ (story.html must be at its top level),
     then add {"code","title","path":"<folder>","slides"} to that module's "activities".
   - Announcement banner, Discord link, completion form link: the "site" object.
@@ -406,6 +407,9 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "w1",
    "title": "Introduction to Large Language Models",
+   "date": "2026-09-21",
+   "time": "14:00–16:00",
+   "location": "STEM 102",
    "materials": [
     {
      "kind": "Slides",
@@ -430,6 +434,9 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "w2",
    "title": "Coding Without Knowing How to Code",
+   "date": "2026-10-05",
+   "time": "14:00–16:00",
+   "location": "STEM 102",
    "materials": [
     {
      "kind": "Slides",
@@ -448,6 +455,9 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "w3",
    "title": "Advanced Uses of ChatGPT",
+   "date": "2026-10-19",
+   "time": "14:00–16:00",
+   "location": "STEM 102",
    "materials": [
     {
      "kind": "Slides",
@@ -460,6 +470,9 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "w4",
    "title": "Introduction to Machine Learning",
+   "date": "2026-11-02",
+   "time": "14:00–16:00",
+   "location": "STEM 102",
    "materials": [
     {
      "kind": "Slides",
@@ -484,6 +497,9 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "w5",
    "title": "Datasets and Traditional Learning",
+   "date": "2026-11-16",
+   "time": "14:00–16:00",
+   "location": "STEM 102",
    "materials": [
     {
      "kind": "Slides",
@@ -508,6 +524,9 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "w6",
    "title": "Deep Learning Applications",
+   "date": "2026-11-30",
+   "time": "14:00–16:00",
+   "location": "STEM 102",
    "materials": [
     {
      "kind": "Slides",
@@ -526,6 +545,9 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "w7",
    "title": "Deep Learning Bearing Diagnosis Case Study",
+   "date": "2026-12-14",
+   "time": "14:00–16:00",
+   "location": "STEM 102",
    "materials": [
     {
      "kind": "Notebook",
@@ -960,14 +982,23 @@ function nextCard(text, href, label){
   return '<div class="card"><h3>What comes next</h3><p class="muted" style="margin-top:10px">'+esc(text)+'</p><div class="btn-row" style="margin-top:14px"><a class="btn ghost sm" href="'+href+'">'+esc(label)+' →</a></div></div>';
 }
 
+// Upcoming = entries in "sessions" plus any workshop in the series whose date has not passed.
+function upcoming(s){
+  var a = list(s.sessions).slice();
+  list(s.workshops).forEach(function(w,i){
+    if (w.date) a.push({id:w.id, title:"Workshop "+(i+1)+": "+w.title, date:w.date, time:w.time, location:w.location, registerUrl:w.registerUrl});
+  });
+  return a.filter(function(w){return !isPast(w.date);}).sort(byDate);
+}
+
 // ---------- HOME ----------
 function renderHome(){
   var s = S(), site = s.site;
-  var up = list(s.sessions).filter(function(w){return !isPast(w.date);}).sort(byDate)[0];
+  var up = upcoming(s)[0];
   var next = up
     ? '<div class="card next"><div><div class="eyebrow">Next workshop</div><h3>'+esc(up.title)+'</h3>'+
         '<div class="meta" style="margin-top:6px"><span class="mono">'+esc(longDate(up.date))+'</span><span class="mono">'+esc(up.time)+'</span><span>'+esc(up.location)+'</span></div></div>'+
-        '<div class="btn-row">'+linkBtn(up.registerUrl,"Register","primary sm","Registration opens soon")+'<a class="btn ghost sm" href="#workshops">All workshops</a></div></div>'
+        '<div class="btn-row">'+(url(up.registerUrl)?linkBtn(up.registerUrl,"Register","primary sm"):"")+'<a class="btn ghost sm" href="#workshops">All workshops</a></div></div>'
     : '<div class="card next"><div><div class="eyebrow">Next workshop</div><p class="muted" style="margin-top:6px">Workshops are held biweekly in STEM 102. The next date is announced on Discord.</p></div><div class="btn-row">'+discordBtn("Get announcements","sm")+'<a class="btn ghost sm" href="#workshops">Workshop slides</a></div></div>';
 
   var tiers = ["beginner","intermediate","advanced"].map(function(k){
@@ -1010,7 +1041,7 @@ function wsItem(w, past){
   }
   var acts = past
     ? linkBtn(w.slidesUrl,"Slides","primary sm","Slides coming soon")+linkBtn(w.materialsUrl,"Code & notebook","ghost sm","Materials coming soon")
-    : linkBtn(w.registerUrl,"Register","primary sm","Registration soon")+(url(w.slidesUrl)?linkBtn(w.slidesUrl,"Slides","ghost sm"):"")+(url(w.materialsUrl)?linkBtn(w.materialsUrl,"Code & notebook","ghost sm"):"");
+    : (url(w.registerUrl)?linkBtn(w.registerUrl,"Register","primary sm"):"")+(url(w.slidesUrl)?linkBtn(w.slidesUrl,"Slides","ghost sm"):"")+(url(w.materialsUrl)?linkBtn(w.materialsUrl,"Code & notebook","ghost sm"):"");
   return '<article class="ws">'+dateTile+
     '<div class="body"><h3>'+esc(w.title)+'</h3>'+
       '<div class="meta"><span class="mono">'+esc(longDate(w.date))+'</span><span class="mono">'+esc(w.time)+'</span><span>'+esc(w.location)+'</span></div>'+
@@ -1023,13 +1054,12 @@ function wkItem(w, i){
     var h = matHref(m.url); if (!h) return "";
     return '<li><a href="'+esc(h)+'" target="_blank" rel="noopener"><span class="kind">'+esc(m.kind||"Slides")+'</span><span class="t">'+esc(m.title)+'</span><span class="note">'+esc(m.note||"")+' ↗</span></a></li>';
   }).join("");
-  return '<article class="wk" id="'+esc(w.id)+'"><span class="n" aria-hidden="true">'+(i+1)+'</span><div><div class="eyebrow">Workshop '+(i+1)+'</div><h3>'+esc(w.title)+'</h3>'+
+  return '<article class="wk" id="'+esc(w.id)+'"><span class="n" aria-hidden="true">'+(i+1)+'</span><div><div class="eyebrow">Workshop '+(i+1)+(pd(w.date)?' · '+esc(longDate(w.date)):'')+'</div><h3>'+esc(w.title)+'</h3>'+
     (w.summary?'<p class="muted" style="margin-top:6px">'+esc(w.summary)+'</p>':"")+
     (mats?'<ul class="mats">'+mats+'</ul>':'<p class="muted" style="margin-top:8px">Materials coming soon.</p>')+'</div></article>';
 }
 function renderWorkshops(){
-  var s = S(), all = list(s.sessions).slice().sort(byDate);
-  var up = all.filter(function(w){return !isPast(w.date);});
+  var s = S(), up = upcoming(s);
   var series = list(s.workshops);
   return announce()+levelHeader("beginner")+
     '<div><div class="sec-head"><div><h2>Upcoming sessions</h2><p>Workshops are held biweekly in STEM 102 and are open to all uOttawa students. Bring a laptop.</p></div></div>'+
