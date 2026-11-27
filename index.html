@@ -12,7 +12,9 @@
 <!--
   HOW TO UPDATE THIS SITE
   All content lives in the JSON block <script id="pg-data"> near the bottom of this file.
-  - New workshop: add an entry to "workshops" (date as YYYY-MM-DD; paste slide links into "slidesUrl").
+  - New workshop materials: put the PDF in workshops/w8/ and add an entry to "workshops" with its "materials"
+    ({"kind": "Slides" or "Notebook", "title", "url": "workshops/w8/file.pdf" or an https:// link, "note"}).
+  - Upcoming dated session: add {"id","title","date" (YYYY-MM-DD),"time","location","registerUrl"} to "sessions".
   - New module activity: unzip the Storyline SCORM export into activities/<folder>/ (story.html must be at its top level),
     then add {"code","title","path":"<folder>","slides"} to that module's "activities".
   - Announcement banner, Discord link, completion form link: the "site" object.
@@ -162,6 +164,15 @@ main{padding-block:28px 72px}
 .ws .acts{display:grid;gap:8px;justify-items:stretch;align-content:start}
 .poster{display:block;width:120px;border-radius:6px;border:1px solid var(--line);background:#fff}
 .poster img{display:block;width:100%;border-radius:6px}
+.wk{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.wk .n{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--orange),var(--red));color:var(--on-accent);display:grid;place-items:center;font:700 1.7rem/1 var(--f-display)}
+.wk .eyebrow{margin-bottom:4px}
+.mats{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.mats a{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-decoration:none}
+.mats a:hover{border-color:var(--accent-ink)}
+.mats .kind{font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+.mats .t{font-weight:500}
+.mats .note{font:400 .78rem var(--f-mono);color:var(--muted);white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:.8rem;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
 .upd{font:400 .78rem var(--f-mono);color:var(--muted)}
@@ -286,6 +297,10 @@ body.orgmode main{padding-bottom:140px}
   .themebtn,.orgtoggle{order:1}
   .ws{grid-template-columns:64px minmax(0,1fr)}
   .ws .acts{grid-column:1 / -1;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .wk{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px}
+  .wk .n{width:44px;height:44px;font-size:1.35rem;border-radius:10px}
+  .mats a{grid-template-columns:minmax(0,1fr) auto}
+  .mats .t{grid-column:1 / -1}
   .level,.mhead{grid-template-columns:1fr}
   .act{grid-template-columns:auto minmax(0,1fr)}
   .act .right{grid-column:1 / -1;justify-content:flex-start}
@@ -350,7 +365,7 @@ body.orgmode main{padding-bottom:140px}
   "beginner": {
    "name": "Hands-on workshops",
    "tagline": "Two-hour, in-person sessions on campus where you try AI tools and build with them, with organizers on hand to help. No AI background needed.",
-   "format": "In person, on campus",
+   "format": "In person, biweekly in STEM 102",
    "commitment": "2 h per session",
    "prereq": "None",
    "requirements": [
@@ -386,20 +401,139 @@ body.orgmode main{padding-bottom:140px}
    ]
   }
  },
+ "sessions": [],
  "workshops": [
   {
    "id": "w1",
-   "title": "First AI Playground workshop",
-   "date": "2026-09-21",
-   "time": "14:00–16:00",
-   "location": "STEM 102",
-   "summary": "Our first in-person session, open to all uOttawa students.",
-   "topics": [],
-   "slidesUrl": "",
-   "slidesUpdated": "",
-   "materialsUrl": "",
-   "registerUrl": "",
-   "poster": "img/poster-2026-09-21.jpg"
+   "title": "Introduction to Large Language Models",
+   "materials": [
+    {
+     "kind": "Slides",
+     "title": "Creating an account on ChatGPT, Perplexity and Copilot",
+     "url": "workshops/w1/1-creating-an-account.pdf",
+     "note": "PDF · 9 slides"
+    },
+    {
+     "kind": "Slides",
+     "title": "How to create effective prompts for large language models",
+     "url": "workshops/w1/2-effective-prompts.pdf",
+     "note": "PDF · 10 slides"
+    },
+    {
+     "kind": "Slides",
+     "title": "Understanding AI limitations: ChatGPT, Perplexity and Copilot",
+     "url": "workshops/w1/3-ai-limitations.pdf",
+     "note": "PDF · 11 slides"
+    }
+   ]
+  },
+  {
+   "id": "w2",
+   "title": "Coding Without Knowing How to Code",
+   "materials": [
+    {
+     "kind": "Slides",
+     "title": "Setting up GitHub Copilot in Visual Studio Code",
+     "url": "workshops/w2/1-github-copilot-setup.pdf",
+     "note": "PDF · 8 slides"
+    },
+    {
+     "kind": "Slides",
+     "title": "Coding a game without knowing how to code",
+     "url": "workshops/w2/2-coding-a-game.pdf",
+     "note": "PDF · 12 slides"
+    }
+   ]
+  },
+  {
+   "id": "w3",
+   "title": "Advanced Uses of ChatGPT",
+   "materials": [
+    {
+     "kind": "Slides",
+     "title": "Advanced uses of ChatGPT for daily tasks and beyond",
+     "url": "workshops/w3/1-advanced-uses-of-chatgpt.pdf",
+     "note": "PDF · 28 slides"
+    }
+   ]
+  },
+  {
+   "id": "w4",
+   "title": "Introduction to Machine Learning",
+   "materials": [
+    {
+     "kind": "Slides",
+     "title": "Introduction to machine learning",
+     "url": "workshops/w4/1-machine-learning.pdf",
+     "note": "PDF · 17 slides"
+    },
+    {
+     "kind": "Slides",
+     "title": "Deep learning",
+     "url": "workshops/w4/2-deep-learning.pdf",
+     "note": "PDF · 9 slides"
+    },
+    {
+     "kind": "Slides",
+     "title": "Introduction to support vector machines (SVM) and k-nearest neighbors (KNN)",
+     "url": "workshops/w4/3-svm-and-knn.pdf",
+     "note": "PDF · 15 slides"
+    }
+   ]
+  },
+  {
+   "id": "w5",
+   "title": "Datasets and Traditional Learning",
+   "materials": [
+    {
+     "kind": "Slides",
+     "title": "Dataset importance for machine learning",
+     "url": "workshops/w5/1-dataset-importance.pdf",
+     "note": "PDF · 6 slides"
+    },
+    {
+     "kind": "Slides",
+     "title": "Simple SVM project with the help of Copilot",
+     "url": "workshops/w5/2-svm-with-copilot.pdf",
+     "note": "PDF · 11 slides"
+    },
+    {
+     "kind": "Slides",
+     "title": "Coding with a KNN algorithm",
+     "url": "workshops/w5/3-coding-with-knn.pdf",
+     "note": "PDF · 12 slides"
+    }
+   ]
+  },
+  {
+   "id": "w6",
+   "title": "Deep Learning Applications",
+   "materials": [
+    {
+     "kind": "Slides",
+     "title": "Handwritten digits recognition using an ANN",
+     "url": "workshops/w6/1-ann-handwritten-digits.pdf",
+     "note": "PDF · 7 slides"
+    },
+    {
+     "kind": "Slides",
+     "title": "CNN bearing fault diagnosis",
+     "url": "workshops/w6/2-cnn-bearing-fault-diagnosis.pdf",
+     "note": "PDF · 16 slides"
+    }
+   ]
+  },
+  {
+   "id": "w7",
+   "title": "Deep Learning Bearing Diagnosis Case Study",
+   "materials": [
+    {
+     "kind": "Notebook",
+     "title": "Deep learning bearing diagnosis case study",
+     "url": "https://colab.research.google.com/drive/1_xtn03MFm1dhxVrtALqHpoWm2XV4U4kF?usp=sharing",
+     "note": "Google Colab"
+    }
+   ]
   }
  ],
  "modules": [
@@ -829,12 +963,12 @@ function nextCard(text, href, label){
 // ---------- HOME ----------
 function renderHome(){
   var s = S(), site = s.site;
-  var up = list(s.workshops).filter(function(w){return !isPast(w.date);}).sort(byDate)[0];
+  var up = list(s.sessions).filter(function(w){return !isPast(w.date);}).sort(byDate)[0];
   var next = up
     ? '<div class="card next"><div><div class="eyebrow">Next workshop</div><h3>'+esc(up.title)+'</h3>'+
         '<div class="meta" style="margin-top:6px"><span class="mono">'+esc(longDate(up.date))+'</span><span class="mono">'+esc(up.time)+'</span><span>'+esc(up.location)+'</span></div></div>'+
         '<div class="btn-row">'+linkBtn(up.registerUrl,"Register","primary sm","Registration opens soon")+'<a class="btn ghost sm" href="#workshops">All workshops</a></div></div>'
-    : '<div class="card next"><div><div class="eyebrow">Next workshop</div><p class="muted" style="margin-top:6px">The next session will be announced on Discord and posted here.</p></div><div class="btn-row">'+discordBtn("Get announcements","sm")+'<a class="btn ghost sm" href="#workshops">Past workshops</a></div></div>';
+    : '<div class="card next"><div><div class="eyebrow">Next workshop</div><p class="muted" style="margin-top:6px">Workshops are held biweekly in STEM 102. The next date is announced on Discord.</p></div><div class="btn-row">'+discordBtn("Get announcements","sm")+'<a class="btn ghost sm" href="#workshops">Workshop slides</a></div></div>';
 
   var tiers = ["beginner","intermediate","advanced"].map(function(k){
     var b = s.badges[k], L = LEVELS[k];
@@ -880,18 +1014,28 @@ function wsItem(w, past){
   return '<article class="ws">'+dateTile+
     '<div class="body"><h3>'+esc(w.title)+'</h3>'+
       '<div class="meta"><span class="mono">'+esc(longDate(w.date))+'</span><span class="mono">'+esc(w.time)+'</span><span>'+esc(w.location)+'</span></div>'+
-      (w.summary?'<p class="muted">'+esc(w.summary)+'</p>':"")+chips(w.topics)+upd+itemEd("workshop","workshops",w.id,false)+
+      (w.summary?'<p class="muted">'+esc(w.summary)+'</p>':"")+chips(w.topics)+upd+itemEd("workshop","sessions",w.id,false)+
     '</div><div class="acts">'+acts+poster+'</div></article>';
 }
+function matHref(u){ u = String(u||"").trim(); return /^(https?:\/\/|workshops\/)/i.test(u) ? u : ""; }
+function wkItem(w, i){
+  var mats = list(w.materials).map(function(m){
+    var h = matHref(m.url); if (!h) return "";
+    return '<li><a href="'+esc(h)+'" target="_blank" rel="noopener"><span class="kind">'+esc(m.kind||"Slides")+'</span><span class="t">'+esc(m.title)+'</span><span class="note">'+esc(m.note||"")+' ↗</span></a></li>';
+  }).join("");
+  return '<article class="wk" id="'+esc(w.id)+'"><span class="n" aria-hidden="true">'+(i+1)+'</span><div><div class="eyebrow">Workshop '+(i+1)+'</div><h3>'+esc(w.title)+'</h3>'+
+    (w.summary?'<p class="muted" style="margin-top:6px">'+esc(w.summary)+'</p>':"")+
+    (mats?'<ul class="mats">'+mats+'</ul>':'<p class="muted" style="margin-top:8px">Materials coming soon.</p>')+'</div></article>';
+}
 function renderWorkshops(){
-  var all = list(S().workshops).slice().sort(byDate);
+  var s = S(), all = list(s.sessions).slice().sort(byDate);
   var up = all.filter(function(w){return !isPast(w.date);});
-  var past = all.filter(function(w){return isPast(w.date);}).reverse();
+  var series = list(s.workshops);
   return announce()+levelHeader("beginner")+
-    '<div><div class="sec-head"><div><h2>Upcoming sessions</h2><p>Bring a laptop. Sessions are open to all uOttawa students.</p></div></div>'+
-      '<div class="list">'+(up.map(function(w){return wsItem(w,false);}).join("")||'<div class="empty"><span>The next workshop will be announced on Discord and posted here.</span>'+discordBtn("Get announcements on Discord","sm")+'</div>')+addBtn("workshop","workshops","Add workshop")+'</div></div>'+
-    '<div><div class="sec-head"><div><h2>Past sessions, slides and materials</h2><p>Slides from each session are posted here and kept up to date, so you can catch up or review.</p></div></div>'+
-      '<div class="list">'+(past.map(function(w){return wsItem(w,true);}).join("")||'<div class="empty">Slides appear here after each session.</div>')+'</div></div>'+
+    '<div><div class="sec-head"><div><h2>Upcoming sessions</h2><p>Workshops are held biweekly in STEM 102 and are open to all uOttawa students. Bring a laptop.</p></div></div>'+
+      '<div class="list">'+(up.map(function(w){return wsItem(w,false);}).join("")||'<div class="empty"><span>The next date will be announced on Discord and posted here.</span>'+discordBtn("Get announcements on Discord","sm")+'</div>')+addBtn("workshop","sessions","Add session")+'</div></div>'+
+    '<div><div class="sec-head"><div><h2>Workshop slides and materials</h2><p>Slides and notebooks from each workshop, so you can catch up or review.</p></div></div>'+
+      '<div class="list">'+(series.map(wkItem).join("")||'<div class="empty">Slides appear here after each workshop.</div>')+'</div></div>'+
     '<div class="earn">'+earnCard("beginner")+nextCard("With the Beginner badge, continue with the online modules: short interactive activities you can do at your own pace.","#modules","See the online modules")+'</div>';
 }
 
