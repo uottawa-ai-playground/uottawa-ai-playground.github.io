@@ -18,6 +18,8 @@
   - Other dated session (outside the numbered series): add {"id","title","date","time","location","registerUrl"} to "sessions".
   - New module activity: unzip the Storyline SCORM export into activities/<folder>/ (story.html must be at its top level),
     then add {"code","title","path":"<folder>","slides"} to that module's "activities".
+  - Team page: "organizers" (current members) and "alumni" (past instructors). Each person has "name", "role", "years",
+    "photo" (img/team/first-last.jpg) and "bio" (a list of paragraphs).
   - Announcement banner, Discord link, completion form link: the "site" object.
   Commit and push; GitHub Pages republishes in about a minute.
 -->
@@ -232,6 +234,14 @@ main{padding-block:28px 72px}
 .person{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
 .person.tbd{border-style:dashed;background:transparent}
 .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font:700 1.15rem var(--f-display);background:var(--accent-soft);color:var(--accent-ink);overflow:hidden}
+.people.bios{grid-template-columns:minmax(0,1fr);max-width:900px}
+.person.bio{grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:start;padding:20px}
+.person.bio .avatar{width:96px;height:96px;object-position:center 20%}
+.person.bio h3{font-size:1.15rem}
+.person.bio .who{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-top:2px}
+.person.bio .txt{display:grid;gap:10px;margin-top:10px;max-width:68ch}
+.person.bio .txt p{font-size:.95rem}
+@media (max-width:600px){.person.bio{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px}.person.bio .avatar{width:64px;height:64px}}
 .person h3{font-size:1.02rem}
 .person .role{font-size:.88rem;color:var(--muted)}
 .person a{font-size:.85rem}
@@ -869,33 +879,79 @@ body.orgmode main{padding-bottom:140px}
  "organizers": [
   {
    "id": "o1",
-   "name": "",
-   "role": "Organizer",
-   "affiliation": "",
-   "years": "",
-   "photo": "",
-   "link": ""
+   "name": "Mert (Matt) Sehri",
+   "role": "Lead Instructor / Workshop Creator",
+   "years": "Jan 2025 – present",
+   "photo": "img/team/mert-sehri.jpg",
+   "bio": [
+    "Dr. Mert Sehri has a PhD in Mechanical Engineering at the University of Ottawa, with a research focus on data collection for machinery components and the application of artificial intelligence (AI) to machine signals and medical imaging classification. His goal is to bridge the gap between engineers, data scientists, and computer scientists to allow the effective integration of AI into industry.",
+    "Throughout his research career he has published 20 journal papers, 8 conference papers, and 8 publicly available datasets, contributing to the fields of engineering and AI through high-impact venues. In parallel with his research, Mert and his team have been developing hands-on workshops through the AI Playground initiative to raise awareness of practical and educational applications of AI.",
+    "While many people believe they already know how to use large language models, these workshops demonstrate that there is much more to learn. The sessions are custom-tailored to attendees’ backgrounds and needs, ensuring relevant, practical, and accessible AI education for diverse audiences."
+   ]
   },
   {
    "id": "o2",
-   "name": "",
-   "role": "Organizer",
-   "affiliation": "",
-   "years": "",
-   "photo": "",
-   "link": ""
+   "name": "Salim Allal",
+   "role": "Marketing",
+   "years": "Sep 2026 – present",
+   "photo": "img/team/salim-allal.jpg",
+   "bio": [
+    "Salim Allal is a third-year undergraduate student in Computer Engineering. He is responsible for translating asynchronous modules to French and advertising AI Playground to the faculty."
+   ]
   },
   {
    "id": "o3",
-   "name": "",
-   "role": "Organizer",
-   "affiliation": "",
-   "years": "",
-   "photo": "",
-   "link": ""
+   "name": "Yi Wang",
+   "role": "Marketing",
+   "years": "Sep 2026 – present",
+   "photo": "img/team/yi-wang.jpg",
+   "bio": [
+    "Yi Wang is a PhD student studying AI adoption among people with invisible disabilities, with a focus on how human-centred and co-design approaches can inform inclusive AI literacy. Her interdisciplinary communication background shapes her interest in connecting research with practical learning. At AI Playground, she contributes to outreach and cross-departmental communication to broaden the workshops’ reach, while seeking to better understand the needs of students from diverse academic backgrounds. She also hopes to incorporate accessibility-related insights from her research into future workshop content."
+   ]
   }
  ],
- "alumni": []
+ "alumni": [
+  {
+   "id": "a1",
+   "name": "Niousha Khalilian",
+   "role": "Instructor / Workshop Creator",
+   "years": "Jan 2025 – Aug 2026",
+   "photo": "img/team/niousha-khalilian.jpg",
+   "bio": [
+    "Niousha Khalilian is a recent master’s graduate in Biomedical Engineering, with a focus on developing AI algorithms to solve medical problems. She helped run the AI Playground alongside Mert, ensuring that each participant receives a custom-tailored learning experience based on their background and needs."
+   ]
+  },
+  {
+   "id": "a2",
+   "name": "Karen Hakko",
+   "role": "Instructor",
+   "years": "Oct 2025 – Mar 2026",
+   "photo": "img/team/karen-hakko.jpg",
+   "bio": [
+    "Karen Hakko is a master’s student in Biomedical Engineering, focused on applying artificial intelligence to medical signals specifically ECG signals for the diagnosis of heart conditions. She also assists with the AI Playground workshops."
+   ]
+  },
+  {
+   "id": "a3",
+   "name": "Efe Cakir",
+   "role": "Instructor",
+   "years": "Oct 2025 – Mar 2026",
+   "photo": "img/team/efe-cakir.jpg",
+   "bio": [
+    "Efe Cakir is a master’s student in Mechanical Engineering, focused on utilizing artificial intelligence in machinery for feature analysis. He also assists with AI Playground workshops."
+   ]
+  },
+  {
+   "id": "a4",
+   "name": "Audrey Ann Bleau-Brousseau",
+   "role": "Instructor",
+   "years": "Oct 2025 – Mar 2026",
+   "photo": "img/team/audrey-ann-bleau-brousseau.jpg",
+   "bio": [
+    "Audrey Ann Bleau-Brousseau is a master’s student in Mechanical Engineering, focused on roller coaster signal analysis using artificial intelligence. She also assists with the AI Playground workshops."
+   ]
+  }
+ ]
 }</script>
 <script id="pg-app">
 (function(){
@@ -1168,19 +1224,24 @@ function renderProject(){
 // ---------- TEAM ----------
 function initials(n){ return String(n||"").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join("") || "?"; }
 function personCard(x, listKey){
-  var named = !!(x.name && x.name.trim()), ph = imgSrc(x.photo), link = url(x.link);
-  var av = ph ? '<img class="avatar" src="'+esc(ph)+'" alt="">' : '<span class="avatar" aria-hidden="true">'+esc(named?initials(x.name):"?")+'</span>';
+  var named = !!(x.name && x.name.trim()), ph = imgSrc(x.photo), link = url(x.link), bio = list(x.bio);
+  var av = ph ? '<img class="avatar" src="'+esc(ph)+'" alt="'+(named?'Headshot of '+esc(x.name):'')+'" loading="lazy">' : '<span class="avatar" aria-hidden="true">'+esc(named?initials(x.name):"?")+'</span>';
   var meta = [x.role, x.affiliation].filter(Boolean).map(esc).join(" · ");
-  return '<article class="person'+(named?"":" tbd")+'">'+av+'<div><h3>'+(named?esc(x.name):'<span class="muted">Name to come</span>')+'</h3>'+
-    (meta?'<div class="role">'+meta+'</div>':'')+(x.years?'<div class="role mono">'+esc(x.years)+'</div>':'')+
+  return '<article class="person'+(named?"":" tbd")+(bio.length?" bio":"")+'">'+av+'<div><h3>'+(named?esc(x.name):'<span class="muted">Name to come</span>')+'</h3>'+
+    '<div class="who">'+(meta?'<span class="role">'+meta+'</span>':'')+(x.years?'<span class="role mono">'+esc(x.years)+'</span>':'')+'</div>'+
+    (bio.length?'<div class="txt">'+bio.map(function(t){return '<p class="muted">'+esc(t)+'</p>';}).join("")+'</div>':'')+
     (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">Profile ↗</a>':'')+
     '<div>'+itemEd("person",listKey,x.id,true)+'</div></div></article>';
 }
+function peopleList(arr, listKey, empty){
+  var bios = arr.some(function(x){return list(x.bio).length;});
+  return '<div class="people'+(bios?" bios":"")+'">'+(arr.map(function(x){return personCard(x,listKey);}).join("")||'<div class="empty">'+empty+'</div>')+'</div>';
+}
 function renderTeam(){
   var s = S(), orgs = list(s.organizers), alum = list(s.alumni);
-  return '<div><div class="eyebrow">AI Playground</div><h1 style="margin-top:8px">Team</h1><p class="muted" style="font-size:1.08rem;max-width:62ch;margin-top:10px">The people who run the workshops, build the online modules and mentor the proficiency projects.</p></div>'+
-    '<div><div class="sec-head"><div><h2>Organizers</h2></div></div><div class="people">'+(orgs.map(function(x){return personCard(x,"organizers");}).join("")||'<div class="empty">Organizers will be listed here soon.</div>')+'</div><div style="margin-top:12px">'+addBtn("person","organizers","Add organizer")+'</div></div>'+
-    '<div><div class="sec-head"><div><h2>Alumni</h2><p>Past organizers who helped build the AI Playground.</p></div></div><div class="people">'+(alum.map(function(x){return personCard(x,"alumni");}).join("")||'<div class="empty">Past organizers will be listed here.</div>')+'</div><div style="margin-top:12px">'+addBtn("person","alumni","Add alumnus")+'</div></div>'+
+  return '<div><div class="eyebrow">AI Playground</div><h1 style="margin-top:8px">Team</h1><p class="muted" style="font-size:1.08rem;max-width:62ch;margin-top:10px">The people behind the AI Playground workshops and online modules.</p></div>'+
+    '<div><div class="sec-head"><div><h2>Members</h2></div></div>'+peopleList(orgs,"organizers","Members will be listed here soon.")+'<div style="margin-top:12px">'+addBtn("person","organizers","Add member")+'</div></div>'+
+    '<div><div class="sec-head"><div><h2>Past instructors and alumni</h2></div></div>'+peopleList(alum,"alumni","Past instructors will be listed here.")+'<div style="margin-top:12px">'+addBtn("person","alumni","Add past member")+'</div></div>'+
     communityCard("Want to get involved?");
 }
 
@@ -1218,7 +1279,7 @@ var SCHEMA = {
   brief:{title:"Project idea",fields:[["title","Title","text"],["area","Area","text"],["summary","Summary","textarea"],["tools","Suggested tools","list","One per line."],["data","Data starting point","text"]]},
   faq:{title:"Question",fields:[["q","Question","text"],["a","Answer","textarea"]]},
   project:{title:"Project application and hand-in",fields:[["applyUrl","Application form link","url","Microsoft Forms or similar (https://…)."],["applyDeadline","Application deadline","date"],["applyNote","Application note","textarea"],["teamSize","Team size","text"],["deliverables","Deliverables","list","One per line."],["submitUrl","Milestone submission link","url"],["submitNote","Submission instructions","textarea"]]},
-  person:{title:"Person",fields:[["name","Name","text"],["role","Role","text","For example: Workshop lead, Module author, Project mentor."],["affiliation","Affiliation","text","For example: Mechanical Engineering, uOttawa."],["years","Years","text","For example: 2025–2026."],["photo","Photo link","text","Optional https:// link to a square photo."],["link","Profile link","url","Optional personal or department page."]]}
+  person:{title:"Person",fields:[["name","Name","text"],["role","Role","text","For example: Workshop lead, Module author, Project mentor."],["affiliation","Affiliation","text","For example: Mechanical Engineering, uOttawa."],["years","Years","text","For example: Jan 2025 – present."],["bio","Description","list","One paragraph per line."],["photo","Photo link","text","Optional https:// link to a square photo."],["link","Profile link","url","Optional personal or department page."]]}
 };
 function rowsToText(v){ return list(v).map(function(a){ return [a.code||"",a.title||"",a.path||"",a.slides||""].join(" | "); }).join("\n"); }
 function textToRows(t){ return t.split("\n").map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){ var p=l.split("|").map(function(x){return x.trim();}); return {code:p[0]||"",title:p[1]||"",path:p[2]||"",slides:Number(p[3])||0}; }); }
