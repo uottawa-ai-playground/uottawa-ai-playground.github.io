@@ -18,7 +18,7 @@
   - Other dated session (outside the numbered series): add {"id","title","date","time","location","registerUrl"} to "sessions".
   - New module activity: unzip the Storyline SCORM export into activities/<folder>/ (story.html must be at its top level),
     then add {"code","title","path":"<folder>","slides"} to that module's "activities".
-  - Team page: "organizers" (current members) and "alumni" (past instructors). Each person has "name", "role", "years",
+  - Team page: "directors", "organizers" (current members) and "alumni" (past instructors). Each person has "name", "role", "years",
     "photo" (img/team/first-last.jpg) and "bio" (a list of paragraphs).
   - Announcement banner, Discord link, completion form link: the "site" object.
   Commit and push; GitHub Pages republishes in about a minute.
@@ -230,7 +230,8 @@ main{padding-block:28px 72px}
 .brief .data{font-size:.88rem;color:var(--muted)}
 
 /* team */
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.person .who{display:grid;gap:1px}
 .person{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
 .person.tbd{border-style:dashed;background:transparent}
 .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font:700 1.15rem var(--f-display);background:var(--accent-soft);color:var(--accent-ink);overflow:hidden}
@@ -555,9 +556,9 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "w7",
    "title": "Deep Learning Bearing Diagnosis Case Study",
-   "date": "2026-12-14",
-   "time": "14:00–16:00",
-   "location": "STEM 102",
+   "date": "",
+   "time": "",
+   "location": "",
    "materials": [
     {
      "kind": "Notebook",
@@ -874,6 +875,28 @@ body.orgmode main{padding-bottom:140px}
    "id": "f5",
    "q": "Where do I ask questions?",
    "a": "In the AI Playground community on Discord. Organizers post workshop announcements there too."
+  }
+ ],
+ "directors": [
+  {
+   "id": "d1",
+   "name": "Patrick Dumond",
+   "role": "Director",
+   "affiliation": "Mechanical Engineering",
+   "years": "",
+   "photo": "",
+   "link": "",
+   "bio": []
+  },
+  {
+   "id": "d2",
+   "name": "Yiwei Lu",
+   "role": "Director",
+   "affiliation": "School of Engineering Design and Teaching Innovation",
+   "years": "",
+   "photo": "",
+   "link": "",
+   "bio": []
   }
  ],
  "organizers": [
@@ -1226,9 +1249,8 @@ function initials(n){ return String(n||"").split(/\s+/).filter(Boolean).slice(0,
 function personCard(x, listKey){
   var named = !!(x.name && x.name.trim()), ph = imgSrc(x.photo), link = url(x.link), bio = list(x.bio);
   var av = ph ? '<img class="avatar" src="'+esc(ph)+'" alt="'+(named?'Headshot of '+esc(x.name):'')+'" loading="lazy">' : '<span class="avatar" aria-hidden="true">'+esc(named?initials(x.name):"?")+'</span>';
-  var meta = [x.role, x.affiliation].filter(Boolean).map(esc).join(" · ");
   return '<article class="person'+(named?"":" tbd")+(bio.length?" bio":"")+'">'+av+'<div><h3>'+(named?esc(x.name):'<span class="muted">Name to come</span>')+'</h3>'+
-    '<div class="who">'+(meta?'<span class="role">'+meta+'</span>':'')+(x.years?'<span class="role mono">'+esc(x.years)+'</span>':'')+'</div>'+
+    '<div class="who">'+(x.role?'<span class="role">'+esc(x.role)+'</span>':'')+(x.affiliation?'<span class="role">'+esc(x.affiliation)+'</span>':'')+(x.years?'<span class="role mono">'+esc(x.years)+'</span>':'')+'</div>'+
     (bio.length?'<div class="txt">'+bio.map(function(t){return '<p class="muted">'+esc(t)+'</p>';}).join("")+'</div>':'')+
     (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">Profile ↗</a>':'')+
     '<div>'+itemEd("person",listKey,x.id,true)+'</div></div></article>';
@@ -1238,8 +1260,9 @@ function peopleList(arr, listKey, empty){
   return '<div class="people'+(bios?" bios":"")+'">'+(arr.map(function(x){return personCard(x,listKey);}).join("")||'<div class="empty">'+empty+'</div>')+'</div>';
 }
 function renderTeam(){
-  var s = S(), orgs = list(s.organizers), alum = list(s.alumni);
+  var s = S(), dirs = list(s.directors), orgs = list(s.organizers), alum = list(s.alumni);
   return '<div><div class="eyebrow">AI Playground</div><h1 style="margin-top:8px">Team</h1><p class="muted" style="font-size:1.08rem;max-width:62ch;margin-top:10px">The people behind the AI Playground workshops and online modules.</p></div>'+
+    (dirs.length?'<div><div class="sec-head"><div><h2>Directors</h2></div></div>'+peopleList(dirs,"directors","")+'</div>':'')+
     '<div><div class="sec-head"><div><h2>Members</h2></div></div>'+peopleList(orgs,"organizers","Members will be listed here soon.")+'<div style="margin-top:12px">'+addBtn("person","organizers","Add member")+'</div></div>'+
     '<div><div class="sec-head"><div><h2>Past instructors and alumni</h2></div></div>'+peopleList(alum,"alumni","Past instructors will be listed here.")+'<div style="margin-top:12px">'+addBtn("person","alumni","Add past member")+'</div></div>'+
     communityCard("Want to get involved?");
