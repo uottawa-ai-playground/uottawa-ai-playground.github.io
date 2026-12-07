@@ -7,6 +7,8 @@
 <meta property="og:title" content="AI Playground · uOttawa Engineering">
 <meta property="og:description" content="An AI learning and doing community. Open to all uOttawa students.">
 <meta property="og:image" content="img/logo.png">
+<link rel="alternate" hreflang="en" href="https://uottawa-ai-playground.github.io/?lang=en">
+<link rel="alternate" hreflang="fr" href="https://uottawa-ai-playground.github.io/?lang=fr">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <!--
@@ -21,6 +23,9 @@
   - Team page: "directors", "organizers" (current members) and "alumni" (past instructors). Each person has "name", "role", "years",
     "photo" (img/team/first-last.jpg) and "bio" (a list of paragraphs).
   - Announcement banner, Discord link, completion form link: the "site" object.
+  - French: every text field can have a twin ending in "_fr" ("title" and "title_fr", "bio" and "bio_fr"). The French twin is shown
+    when a visitor picks FR; a field without one stays in English. Interface wording (buttons, headings) is translated in the
+    FR table at the top of <script id="pg-app">.
   Commit and push; GitHub Pages republishes in about a minute.
 -->
 </head>
@@ -28,245 +33,235 @@
 <title>AI Playground</title>
 <link id="pg-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style id="pg-css">
-/* Layout: sticky top bar, hash-routed views (home, 3 badge levels, module subpages), one 1120px column.
-   Palette comes from the AI Playground logo: orange-to-red gradient on warm-neutral grey. */
+/* Layout: sticky top bar, hash-routed views (home, 3 badge levels, module subpages, team), one 1040px column.
+   Everything aligns to the left edge of that column. Lists are rows separated by hairlines; tinted panels (.panel)
+   are kept for calls to action. Palette comes from the AI Playground logo: orange-to-red on warm neutrals. */
 :root{
-  --bg:#f6f5f4; --surface:#ffffff; --ink:#1e1918; --muted:#5f5856; --line:#e4dcda;
+  --bg:#ffffff; --surface:#f7f5f3; --ink:#1e1918; --muted:#5f5856; --line:#e6dfdc;
   --accent:#d0301f; --accent-ink:#bf2a1b; --accent-soft:#fdebe4; --orange:#f26a21; --red:#e7352a;
   --on-accent:#ffffff; --danger:#b3261e; --grey:#7c7472; --warn-soft:#fff2e2; --warn-ink:#6e3d05;
-  --discord:#5865f2; --on-discord:#ffffff;
+  --discord:#5865f2; --on-discord:#ffffff; --tile-pad:0px;
   --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --r:10px;
+  --r:12px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#141110; --surface:#1d1918; --ink:#f3eeec; --muted:#a99f9c; --line:#352e2c;
+  --bg:#141110; --surface:#1e1a19; --ink:#f3eeec; --muted:#a99f9c; --line:#352e2c;
   --accent:#d63a26; --accent-ink:#ff8a68; --accent-soft:#3b1d16; --orange:#f47a36; --red:#ef4a3c;
   --on-accent:#ffffff; --danger:#ff8a80; --grey:#9b918e; --warn-soft:#3a2a12; --warn-ink:#f6d39a;
-  --discord:#6b76f5; --on-discord:#ffffff;
+  --discord:#6b76f5; --on-discord:#ffffff; --tile-pad:10px;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#141110; --surface:#1d1918; --ink:#f3eeec; --muted:#a99f9c; --line:#352e2c;
+  --bg:#141110; --surface:#1e1a19; --ink:#f3eeec; --muted:#a99f9c; --line:#352e2c;
   --accent:#d63a26; --accent-ink:#ff8a68; --accent-soft:#3b1d16; --orange:#f47a36; --red:#ef4a3c;
   --on-accent:#ffffff; --danger:#ff8a80; --grey:#9b918e; --warn-soft:#3a2a12; --warn-ink:#f6d39a;
-  --discord:#6b76f5; --on-discord:#ffffff;
+  --discord:#6b76f5; --on-discord:#ffffff; --tile-pad:10px;
   color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
 a{color:var(--accent-ink)}
-h1,h2,h3{font-family:var(--f-display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-0.01em}
-h1{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:700}
-h2{font-size:clamp(1.45rem,2.6vw,1.9rem);font-weight:700}
-h3{font-size:1.15rem;font-weight:700}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-0.01em}
+h1{font-size:clamp(2rem,4.2vw,3rem);font-weight:700}
+h2{font-size:1.5rem;font-weight:700}
+h3{font-size:1.08rem;font-weight:700}
 p{margin:0}
-.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
-.eyebrow{font:500 .76rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:1088px;margin:0 auto;padding-inline:24px}
+.eyebrow{font:500 .75rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .muted{color:var(--muted)}
+.small{font-size:.9rem}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 :focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px;border-radius:4px}
 
 /* top bar */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding-block:10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
 .brand .logo-tile{width:40px;height:40px;flex:none;border-radius:9px;padding:2px}
-.logo-tile{background:#ffffff;border:1px solid var(--line);display:block;object-fit:contain}
-.themebtn{display:inline-flex;align-items:center;gap:6px;font:500 .85rem var(--f-body);border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 11px;border-radius:999px;cursor:pointer}
-.themebtn svg{width:16px;height:16px}
+.logo-tile{background:#ffffff;display:block;object-fit:contain}
 .brand b{font:700 1.15rem/1 var(--f-display)}
-.brand small{display:block;font:500 .68rem/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
-.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:500;padding:7px 12px;border-radius:999px;font-size:.95rem}
-.nav a:hover{color:var(--ink);background:var(--bg)}
-.nav a[aria-current="page"]{color:var(--on-accent);background:var(--accent)}
-.orgtoggle{font:500 .85rem var(--f-body);border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer}
+.brand small{display:block;font:500 .68rem/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.nav{display:flex;gap:2px;overflow-x:auto;max-width:100%}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:500;padding:8px 10px 6px;font-size:.95rem;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tools{display:flex;gap:6px;align-items:center}
+.toolbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:36px;height:34px;font:600 .82rem var(--f-body);border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 10px;border-radius:8px;cursor:pointer;text-decoration:none}
+.toolbtn:hover{border-color:var(--grey)}
+.toolbtn svg{width:16px;height:16px}
 .orgtoggle[aria-pressed="true"]{border-color:var(--accent-ink);color:var(--accent-ink)}
 
 /* hexagon badge: level shown by fill */
-.hex{--s:44px;width:var(--s);height:calc(var(--s)*1.1547);display:inline-grid;place-items:center;flex:none;
+.hex{--s:40px;width:var(--s);height:calc(var(--s)*1.1547);display:inline-grid;place-items:center;flex:none;
   clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font:700 calc(var(--s)*.42)/1 var(--f-display)}
 .hex.t1{background:var(--accent-soft);color:var(--accent-ink)}
 .hex.t2{background:var(--orange);color:var(--on-accent)}
 .hex.t3{background:linear-gradient(140deg,var(--orange),var(--red) 70%);color:var(--on-accent)}
-.hex.lg{--s:68px}
+.hex.sm{--s:26px}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--f-body);padding:10px 16px;border-radius:8px;text-decoration:none;border:1px solid transparent;cursor:pointer;line-height:1.3}
 .btn.primary{background:var(--accent);color:var(--on-accent)}
 .btn.primary:hover{filter:brightness(1.08)}
-.btn.ghost{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:var(--bg)}
 .btn.ghost:hover{border-color:var(--grey)}
 .btn.discord{background:var(--discord);color:var(--on-discord)}
 .btn.discord:hover{filter:brightness(1.08)}
-.btn.sm{padding:6px 11px;font-size:.85rem}
-.btn[aria-disabled="true"]{opacity:.55;cursor:default;pointer-events:none}
+.btn.sm{padding:7px 12px;font-size:.88rem}
+.btn[aria-disabled="true"]{background:transparent;border:1px dashed var(--grey);color:var(--muted);cursor:default;pointer-events:none}
 .btn-row{display:flex;flex-wrap:wrap;gap:10px}
 .btn svg{width:18px;height:18px;flex:none}
 
-/* layout blocks */
-main{padding-block:28px 72px}
-.view{display:grid;gap:44px}
+/* page frame */
+main{padding-block:32px 80px}
+.view{display:grid;gap:56px}
+.view > *{min-width:0}
 .view[hidden],.orgtoggle[hidden],.orgbar[hidden]{display:none}
-.announce{display:flex;gap:12px;align-items:flex-start;background:var(--warn-soft);color:var(--warn-ink);border-radius:var(--r);padding:12px 16px;font-size:.95rem}
-.announce .eyebrow{color:inherit;flex:none;padding-top:2px}
-.hero{display:grid;grid-template-columns:1.3fr .9fr;gap:40px;align-items:center;padding-top:8px}
-.hero > *{min-width:0}
-.hero p.lede{font-size:1.13rem;color:var(--muted);max-width:58ch;margin-top:16px}
-.hero .btn-row{margin-top:24px}
-.hero-logo{width:100%;max-width:340px;justify-self:center;aspect-ratio:1;border-radius:28px;padding:4px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center}
-.next h3{font-size:1.3rem;margin-top:4px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;color:var(--muted)}
-.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
-.sec-head p{color:var(--muted);max-width:62ch;margin-top:6px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+.sec-head p{color:var(--muted);max-width:64ch;margin-top:6px}
+.panel{background:var(--surface);border-radius:var(--r);padding:22px 24px}
+.rows{border-top:1px solid var(--line)}
+.rows > *{border-bottom:1px solid var(--line)}
+.num{font:700 1.5rem/1.2 var(--f-display);color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.announce{display:flex;gap:10px;align-items:baseline;background:var(--surface);color:var(--muted);border-radius:8px;padding:9px 14px;font-size:.9rem}
+.announce .eyebrow{flex:none;color:var(--warn-ink)}
+.empty{color:var(--muted);padding:18px 0}
 
-/* pathway */
-.path{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.path > *{min-width:0}
-.tier{display:grid;gap:12px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative}
-.tier .top-row{display:flex;gap:14px;align-items:center}
-.tier dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.9rem}
+/* page headers */
+.phead .kicker{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.phead .lede{color:var(--muted);font-size:1.1rem;max-width:62ch;margin-top:12px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 36px;margin:20px 0 0;font-size:.92rem}
+.facts div{display:flex;gap:8px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:500}
+.crumb{font-size:.9rem;margin-bottom:-36px}
+.crumb a{text-decoration:none}
+.mimg{display:block;max-width:420px;width:100%;border-radius:var(--r);margin-top:16px}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center;padding-top:16px}
+.hero .lede{font-size:1.12rem;color:var(--muted);max-width:56ch;margin-top:16px}
+.hero .btn-row{margin-top:24px}
+.hero-logo{width:100%;aspect-ratio:1;border-radius:24px;padding:4px}
+.partner{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.uo-lockup{display:block;height:auto;width:min(280px,100%);border-radius:8px;background:#ffffff;padding:8px 12px}
+.partner .uo-lockup{width:min(240px,100%);padding:calc(var(--tile-pad)*.6) var(--tile-pad)}
+.next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.next > div:first-child{flex:1 1 320px;min-width:0}
+.next h3{font-size:1.2rem;margin-top:4px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.92rem;color:var(--muted)}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tier{display:grid;gap:12px;align-content:start;padding:4px 28px}
+.tier:first-child{padding-left:0}
+.tier:last-child{padding-right:0}
+.tier + .tier{border-left:1px solid var(--line)}
+.tier .top-row{display:flex;gap:12px;align-items:center}
+.tier .eyebrow{margin-bottom:3px}
+.tier dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:.9rem}
 .tier dt{color:var(--muted)}
 .tier dd{margin:0}
-.tier .go{margin-top:4px;font-weight:600;text-decoration:none}
+.tier .go{font-weight:600;text-decoration:none}
 .tier .go:hover{text-decoration:underline}
-.tier + .tier::before{content:"";position:absolute;left:-17px;top:42px;width:16px;border-top:2px dashed var(--line)}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font:400 1.25rem/1 var(--f-body)}
+.faq details[open] summary::after{content:"\2013"}
+.faq details p{padding-bottom:16px;color:var(--muted);max-width:70ch}
 
-/* faq + community */
-.faq{display:grid;gap:8px;max-width:820px}
-.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 18px}
-.faq summary{cursor:pointer;padding:14px 0;font-weight:600}
-.faq details p{padding-bottom:16px;color:var(--muted)}
-.community{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
-.community > div{flex:1 1 300px;min-width:0}
-.copy{font:500 .95rem var(--f-mono);user-select:all;background:var(--bg);border:1px solid var(--line);padding:6px 10px;border-radius:6px;overflow-wrap:anywhere}
-
-/* level header */
-.level{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
-.level > div{min-width:0}
-.level p.tag{color:var(--muted);font-size:1.08rem;max-width:62ch;margin-top:10px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.fact{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.86rem}
-.fact b{font-weight:600;color:var(--muted);margin-right:6px}
-.earn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.checklist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
-.checklist li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
-.checklist li::before{content:"";width:16px;height:16px;margin-top:4px;border:2px solid var(--accent-ink);border-radius:4px}
+/* "how to earn" + next step */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.duo p{color:var(--muted)}
+.checklist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.checklist li{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:start}
+.checklist li::before{content:"\2713";color:var(--accent-ink);font-weight:700}
 
 /* workshops */
-.list{display:grid;gap:12px}
-.ws{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:18px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.date{display:grid;justify-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 0;background:var(--bg)}
-.date .m{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
-.date .d{font:700 1.8rem/1 var(--f-display)}
+.ws{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:start;padding:18px 0}
+.date{display:grid;justify-items:center;border-radius:8px;padding:8px 0;background:var(--surface)}
+.date .m{font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+.date .d{font:700 1.6rem/1.1 var(--f-display)}
 .date .y{font:400 .7rem var(--f-mono);color:var(--muted)}
-.ws .body{display:grid;gap:8px;align-content:start}
-.ws .acts{display:grid;gap:8px;justify-items:stretch;align-content:start}
+.ws .body{display:grid;gap:6px;align-content:start}
+.ws .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:start}
 .poster{display:block;width:120px;border-radius:6px;border:1px solid var(--line);background:#fff}
 .poster img{display:block;width:100%;border-radius:6px}
-.wk{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.wk .n{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--orange),var(--red));color:var(--on-accent);display:grid;place-items:center;font:700 1.7rem/1 var(--f-display)}
-.wk .eyebrow{margin-bottom:4px}
-.mats{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
-.mats a{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-decoration:none}
-.mats a:hover{border-color:var(--accent-ink)}
-.mats .kind{font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
-.mats .t{font-weight:500}
-.mats .note{font:400 .78rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.wk{display:grid;grid-template-columns:40px minmax(0,300px) minmax(0,1fr);gap:8px 20px;align-items:start;padding:18px 0}
+.wk .when{font-size:.88rem;color:var(--muted);margin-top:3px}
+.mats{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.mats a{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;padding:3px 0;color:var(--ink);text-decoration:none}
+.mats .t{text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}
+.mats a:hover .t{color:var(--accent-ink);text-decoration-color:currentColor}
+.mats .note{font-size:.85rem;color:var(--muted);white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.8rem;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
-.upd{font:400 .78rem var(--f-mono);color:var(--muted)}
-.empty{border:1px dashed var(--line);border-radius:var(--r);padding:22px;color:var(--muted);display:grid;gap:12px;justify-items:center;text-align:center}
+.chip{font-size:.8rem;padding:1px 9px;border-radius:999px;background:var(--surface);color:var(--muted)}
+.upd{font-size:.85rem;color:var(--muted)}
 
-/* modules: widget grid */
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.mcard{display:grid;grid-template-rows:auto 1fr;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .15s, transform .15s}
-.mcard:hover{border-color:var(--accent-ink);transform:translateY(-2px)}
-.mvis{position:relative;aspect-ratio:16/7;background:linear-gradient(135deg,var(--orange),var(--red));display:flex;align-items:flex-end;justify-content:space-between;padding:12px 16px;color:var(--on-accent);overflow:hidden}
-.mvis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mvis .num{position:relative;font:700 3.2rem/0.9 var(--f-display);letter-spacing:-.03em}
-.mvis .cnt{position:relative;font:500 .74rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.22);padding:3px 8px;border-radius:99px}
-.mvis .circuit{position:absolute;right:-10px;top:-10px;width:120px;height:120px;opacity:.28}
-.mbody{padding:14px 16px 16px;display:grid;gap:8px;align-content:start}
-.mbody h3{font-size:1.05rem}
-.mprog{display:flex;align-items:center;gap:8px;font:400 .78rem var(--f-mono);color:var(--muted)}
-.mprog .bar{flex:1}
-.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;min-width:60px}
+/* modules */
+.mrow{display:grid;grid-template-columns:40px minmax(0,1fr) 200px 16px;gap:8px 20px;align-items:center;padding:18px 0;text-decoration:none;color:var(--ink)}
+.mrow .num{align-self:start}
+.mrow p{color:var(--muted);font-size:.95rem;margin-top:4px;max-width:64ch}
+.mrow:hover h3{color:var(--accent-ink)}
+.mrow .side{display:grid;gap:6px;font-size:.85rem;color:var(--muted)}
+.mrow .arrow{color:var(--muted)}
+.mprog{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.bar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden;min-width:60px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
-.soon{font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--warn-ink);background:var(--warn-soft);padding:2px 8px;border-radius:99px;justify-self:start}
+.soon{font-size:.8rem;font-weight:500;color:var(--warn-ink);background:var(--warn-soft);padding:2px 9px;border-radius:99px;justify-self:start}
+.tip{font-size:.88rem;color:var(--muted);margin-top:12px}
 
 /* module subpage */
-.crumb{font-size:.9rem}
-.crumb a{text-decoration:none}
-.mhead{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
-.mhead > div{min-width:0}
-.mhead .bignum{width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,var(--orange),var(--red));color:var(--on-accent);display:grid;place-items:center;font:700 2.6rem/1 var(--f-display)}
-.mhead p{color:var(--muted);font-size:1.08rem;max-width:66ch;margin-top:10px}
-.acts-list{display:grid;gap:10px}
-.act{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px}
-.act.done{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.act .code{font:500 .95rem var(--f-mono);color:var(--accent-ink);min-width:2.6em}
-.act h3{font-size:1.05rem}
-.act .sub{font:400 .8rem var(--f-mono);color:var(--muted)}
-.act .right{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:flex-end}
+.act{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:16px 0}
+.act .code{font:500 .95rem var(--f-mono);color:var(--accent-ink)}
+.act .sub{font-size:.85rem;color:var(--muted);margin-top:2px}
+.act .right{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:flex-end}
 .donebox{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted);cursor:pointer}
-.donebox input{accent-color:var(--accent);width:18px;height:18px}
+.donebox input{accent-color:var(--accent);width:18px;height:18px;margin:0}
 .reslist{margin:8px 0 0;padding-left:1.2em;display:grid;gap:4px;font-size:.92rem;overflow-wrap:anywhere}
-.res-group + .res-group{margin-top:14px}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.tip{font-size:.88rem;color:var(--muted)}
 
 /* project */
-.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.timeline li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:6px;align-content:start;border-top:4px solid var(--accent)}
-.timeline li.past{border-top-color:var(--grey);opacity:.8}
-.timeline .due{font:500 .85rem var(--f-mono);color:var(--accent-ink)}
-.briefs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.brief{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px;align-content:start}
-.brief .area{font:500 .74rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
-.brief .data{font-size:.88rem;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;display:grid;gap:6px;align-content:start}
+.steps li::before{content:counter(st);position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 .9rem var(--f-body);border:1.5px solid var(--accent-ink);color:var(--accent-ink);background:var(--bg);margin-bottom:6px}
+.steps li::after{content:"";position:absolute;top:15px;left:38px;right:-16px;border-top:1px solid var(--line)}
+.steps li:last-child::after{display:none}
+.steps li.key::before{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.steps p{font-size:.92rem;color:var(--muted)}
+.applybar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.applybar > div:first-child{flex:1 1 320px;min-width:0}
+.applybar p{color:var(--muted);margin-top:6px;max-width:66ch}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;padding:14px 0}
+.timeline li.past{opacity:.7}
+.timeline p{color:var(--muted);font-size:.95rem}
+.timeline .due{font-size:.88rem;color:var(--muted);white-space:nowrap}
+.briefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.brief{display:grid;gap:8px;align-content:start}
+.brief .area{font-size:.85rem;font-weight:500;color:var(--accent-ink)}
+.brief p{color:var(--muted)}
+.brief .data{font-size:.88rem}
 
 /* team */
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.person .who{display:grid;gap:1px}
-.person{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
-.person.tbd{border-style:dashed;background:transparent}
-.avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font:700 1.15rem var(--f-display);background:var(--accent-soft);color:var(--accent-ink);overflow:hidden}
-.people.bios{grid-template-columns:minmax(0,1fr);max-width:900px}
-.person.bio{grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:start;padding:20px}
-.person.bio .avatar{width:96px;height:96px;object-position:center 8%}
-.person.bio h3{font-size:1.15rem}
-.person.bio span.avatar{font-size:1.9rem}
-.person.bio .txt + a{display:inline-block;margin-top:10px}
-.person.bio .who{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-top:2px}
-.person.bio .txt{display:grid;gap:10px;margin-top:10px;max-width:68ch}
-.person.bio .txt p{font-size:.95rem}
-@media (max-width:600px){.person.bio{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px}.person.bio .avatar{width:64px;height:64px}}
-.person h3{font-size:1.02rem}
-.person .role{font-size:.88rem;color:var(--muted)}
-.person a{font-size:.85rem}
+.person{display:grid;grid-template-columns:88px 230px minmax(0,1fr);gap:8px 24px;align-items:start;padding:22px 0}
+.avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center 8%;display:grid;place-items:center;font:700 1.6rem var(--f-display);background:var(--accent-soft);color:var(--accent-ink);overflow:hidden}
+.person .who{display:grid;gap:2px;font-size:.9rem;color:var(--muted)}
+.person .who h3{color:var(--ink);margin-bottom:2px}
+.person .who a{margin-top:6px;justify-self:start}
+.person .txt{display:grid;gap:10px;max-width:66ch;font-size:.95rem;color:var(--muted)}
 
-/* project steps (a real sequence, so numbered) */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;counter-reset:st}
-.steps li{counter-increment:st;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:6px;align-content:start}
-.steps li::before{content:counter(st);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:500 .9rem var(--f-mono);border:2px solid var(--accent-ink);color:var(--accent-ink)}
-.steps li.key{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
-.steps li.key::before{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.steps h3{font-size:1.02rem}
-.steps p{font-size:.9rem;color:var(--muted)}
-.applybar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
-.applybar > div{flex:1 1 280px;min-width:0}
-
-footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--muted);font-size:.88rem;background:var(--surface)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-footer .fine{display:grid;gap:4px;text-align:right}
-.uo-lockup{display:block;height:auto;width:min(320px,100%);border-radius:8px;padding:10px 14px;background:#ffffff;border:1px solid var(--line)}
-.hero .partner{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.hero .partner .uo-lockup{width:min(260px,100%);padding:8px 12px}
-@media (max-width:600px){footer .fine{text-align:left}}
+/* footer */
+footer{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.9rem}
+.foot-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-block:28px;border-bottom:1px solid var(--line)}
+.foot-cta:empty{display:none}
+.foot-cta > div:first-child{flex:1 1 320px;min-width:0}
+.foot-cta h3{color:var(--ink)}
+.foot-cta p{font-size:.95rem;margin-top:4px;max-width:62ch}
+.foot-base{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding-block:24px 36px}
+.foot-base .fine{display:grid;gap:4px;text-align:right}
+.copy{font:500 .92rem var(--f-mono);user-select:all;background:var(--bg);border:1px solid var(--line);padding:6px 10px;border-radius:6px;overflow-wrap:anywhere}
 
 /* organizer mode */
 .org{display:none !important}
@@ -274,7 +269,7 @@ body.orgmode .org{display:inline-flex !important}
 .edbtn{font:500 .78rem var(--f-body);padding:4px 10px;border-radius:6px;border:1px dashed var(--accent-ink);background:transparent;color:var(--accent-ink);cursor:pointer;align-items:center;gap:4px}
 .edbtn:hover{background:var(--accent-soft)}
 .edrow{gap:6px;flex-wrap:wrap}
-.addbtn{width:100%;justify-content:center;padding:12px;border-radius:var(--r)}
+.addbtn{width:100%;justify-content:center;padding:12px;border-radius:var(--r);margin-top:12px}
 .orgbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:var(--bg);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
 .orgbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-inline:0}
 .orgbar .msg{margin-right:auto;font-size:.92rem}
@@ -286,71 +281,96 @@ body.orgmode main{padding-bottom:140px}
 
 /* editor sheet */
 .sheet-bg{position:fixed;inset:0;z-index:40;background:rgba(10,8,8,.55);display:grid;place-items:center;padding:16px}
-.sheet{background:var(--surface);color:var(--ink);border-radius:12px;width:min(640px,100%);max-height:min(88vh,860px);overflow:auto;padding:22px;display:grid;gap:14px}
+.sheet{background:var(--bg);color:var(--ink);border-radius:12px;width:min(640px,100%);max-height:min(88vh,860px);overflow:auto;padding:22px;display:grid;gap:14px}
 .sheet h2{font-size:1.35rem}
 .field{display:grid;gap:5px}
 .field label{font-weight:600;font-size:.88rem}
 .field .hint{font-size:.78rem;color:var(--muted)}
-.field input,.field textarea{font:400 .95rem var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 11px;width:100%}
+.field input,.field textarea{font:400 .95rem var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:9px 11px;width:100%}
 .field textarea{min-height:92px;resize:vertical}
 .sheet .btn-row{justify-content:space-between;margin-top:6px}
 .danger{color:var(--danger);border-color:var(--danger) !important}
-.danger.armed{background:var(--danger);color:var(--surface)}
+.danger.armed{background:var(--danger);color:var(--bg)}
 
+@media (max-width:1000px){
+  .nav{width:100%;order:2;margin-inline:-10px}
+}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:20px}
-  .hero-logo{max-width:200px;justify-self:start;order:-1}
+  .hero-logo{max-width:180px;order:-1}
   .path{grid-template-columns:1fr}
-  .tier + .tier::before{left:42px;top:-17px;width:0;height:16px;border-top:0;border-left:2px dashed var(--line)}
-  .earn{grid-template-columns:1fr}
-  .next{grid-template-columns:1fr}
+  .tier,.tier:first-child,.tier:last-child{padding:22px 0}
+  .tier:first-child{padding-top:0}
+  .tier + .tier{border-left:0;border-top:1px solid var(--line)}
+  .duo,.briefs{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:18px}
+  .steps li{grid-template-columns:30px minmax(0,1fr);column-gap:14px}
+  .steps li::before{grid-row:1 / span 2;margin:0}
+  .steps li::after{display:none}
+  .steps li > *{grid-column:2}
+  .wk{grid-template-columns:40px minmax(0,1fr)}
+  .wk .mats,.wk > p{grid-column:2}
+  .person{grid-template-columns:88px minmax(0,1fr)}
+  .person .txt{grid-column:1 / -1}
+  .timeline li{grid-template-columns:minmax(0,1fr) auto}
+  .timeline p{grid-column:1 / -1;grid-row:2}
 }
 @media (max-width:600px){
-  .top .wrap{gap:8px}
-  .nav{width:100%;order:2}
-  .themebtn,.orgtoggle{order:1}
-  .ws{grid-template-columns:64px minmax(0,1fr)}
-  .ws .acts{grid-column:1 / -1;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
-  .wk{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px}
-  .wk .n{width:44px;height:44px;font-size:1.35rem;border-radius:10px}
-  .mats a{grid-template-columns:minmax(0,1fr) auto}
-  .mats .t{grid-column:1 / -1}
-  .level,.mhead{grid-template-columns:1fr}
-  .act{grid-template-columns:auto minmax(0,1fr)}
-  .act .right{grid-column:1 / -1;justify-content:flex-start}
+  .wrap{padding-inline:18px}
+  .view{gap:44px}
+  .themebtn span{display:none}
+  .ws{grid-template-columns:56px minmax(0,1fr);gap:14px}
+  .ws .acts{grid-column:1 / -1}
+  .wk{grid-template-columns:30px minmax(0,1fr);column-gap:12px}
+  .mats a{flex-wrap:wrap}
+  .mrow{grid-template-columns:30px minmax(0,1fr) 16px;column-gap:12px}
+  .mrow .side{grid-column:2;grid-row:2;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+  .mrow .arrow{grid-column:3;grid-row:1}
+  .act{grid-template-columns:40px minmax(0,1fr);column-gap:12px}
+  .act .right{grid-column:2;justify-content:flex-start}
+  .person{grid-template-columns:64px minmax(0,1fr);column-gap:16px}
+  .avatar{width:64px;height:64px;font-size:1.2rem}
+  .foot-base .fine{text-align:left}
+  .crumb{margin-bottom:-28px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 <div id="pg-shell">
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="#home" aria-label="AI Playground home">
+      <a class="brand" href="#home" aria-label="AI Playground home" data-t-label="AI Playground home">
         <img class="logo-tile" src="img/logo.png" alt="" width="40" height="40">
-        <span><b>AI Playground</b><small>uOttawa Engineering</small></span>
+        <span><b>AI Playground</b><small data-t="uOttawa Engineering">uOttawa Engineering</small></span>
       </a>
       <nav class="nav" aria-label="Sections">
-        <a href="#home" data-nav="home">Home</a>
-        <a href="#workshops" data-nav="workshops">Workshops</a>
-        <a href="#modules" data-nav="modules">Online modules</a>
-        <a href="#project" data-nav="project">Proficiency project</a>
-        <a href="#team" data-nav="team">Team</a>
+        <a href="#home" data-nav="home" data-t="Home">Home</a>
+        <a href="#workshops" data-nav="workshops" data-t="Workshops">Workshops</a>
+        <a href="#modules" data-nav="modules" data-t="Online modules">Online modules</a>
+        <a href="#project" data-nav="project" data-t="Proficiency project">Proficiency project</a>
+        <a href="#team" data-nav="team" data-t="Team">Team</a>
       </nav>
-      <button class="themebtn" id="themebtn" type="button" aria-label="Colour theme">Theme</button>
-      <button class="orgtoggle" id="orgtoggle" type="button" aria-pressed="false" hidden>Organizer mode</button>
+      <div class="tools">
+        <a class="toolbtn" id="langbtn" href="?lang=fr" hreflang="fr" lang="fr" aria-label="Français" title="Français">FR</a>
+        <button class="toolbtn themebtn" id="themebtn" type="button" aria-label="Colour theme">Theme</button>
+        <button class="toolbtn orgtoggle" id="orgtoggle" type="button" aria-pressed="false" hidden>Organizer mode</button>
+      </div>
     </div>
   </header>
   <main class="wrap">
-    <section class="view" id="view-home" aria-label="Home"></section>
-    <section class="view" id="view-workshops" aria-label="Workshops" hidden></section>
-    <section class="view" id="view-modules" aria-label="Online modules" hidden></section>
+    <section class="view" id="view-home" aria-label="Home" data-t-label="Home"></section>
+    <section class="view" id="view-workshops" aria-label="Workshops" data-t-label="Workshops" hidden></section>
+    <section class="view" id="view-modules" aria-label="Online modules" data-t-label="Online modules" hidden></section>
     <section class="view" id="view-module" aria-label="Module" hidden></section>
-    <section class="view" id="view-project" aria-label="Proficiency project" hidden></section>
-    <section class="view" id="view-team" aria-label="Team" hidden></section>
+    <section class="view" id="view-project" aria-label="Proficiency project" data-t-label="Proficiency project" hidden></section>
+    <section class="view" id="view-team" aria-label="Team" data-t-label="Team" hidden></section>
   </main>
   <footer>
     <div class="wrap">
-      <img class="uo-lockup" src="img/uottawa-engineering.png" alt="uOttawa Faculty of Engineering" width="320" height="56">
-      <div class="fine"><span>AI Playground · Faculty of Engineering, University of Ottawa</span><span>CEED badge pathway: Beginner → Intermediate → Advanced</span></div>
+      <div class="foot-cta" id="foot-cta"></div>
+      <div class="foot-base">
+        <img class="uo-lockup" src="img/uottawa-engineering.png" alt="uOttawa Faculty of Engineering" data-t-alt="uOttawa Faculty of Engineering" width="320" height="56">
+        <div class="fine"><span data-t="AI Playground · Faculty of Engineering, University of Ottawa">AI Playground · Faculty of Engineering, University of Ottawa</span><span data-t="CEED badge pathway: Beginner → Intermediate → Advanced">CEED badge pathway: Beginner → Intermediate → Advanced</span></div>
+      </div>
     </div>
   </footer>
   <div class="orgbar" id="orgbar" hidden>
@@ -366,52 +386,89 @@ body.orgmode main{padding-bottom:140px}
 <script type="application/json" id="pg-data">{
  "site": {
   "heroEyebrow": "Faculty of Engineering · University of Ottawa",
+  "heroEyebrow_fr": "Faculté de génie · Université d’Ottawa",
   "heroHeadline": "An AI learning and doing community.",
+  "heroHeadline_fr": "Une communauté pour apprendre et pratiquer l’IA.",
   "heroLede": "The AI Playground is where uOttawa students explore artificial intelligence in a fun, beginner-friendly way. No previous experience required. Start at an in-person workshop, continue with self-paced online modules, and finish with a project of your own. Each stage earns a CEED badge.",
+  "heroLede_fr": "AI Playground, c’est l’endroit où les étudiantes et étudiants de l’Université d’Ottawa explorent l’intelligence artificielle de façon amusante et accessible. Aucune expérience préalable n’est requise. Commencez par un atelier en personne, poursuivez avec les modules en ligne à votre rythme, puis terminez par un projet bien à vous. Chaque étape mène à un badge du CEED.",
   "announcement": "Badge requirements and proficiency project details are drafts and may change. Join the Discord for announcements.",
+  "announcement_fr": "Les exigences des badges et les détails du projet de perfectionnement sont provisoires et peuvent changer. Joignez-vous au serveur Discord pour suivre les annonces.",
   "discordUrl": "https://discord.gg/udBawMYbbK",
   "completionUrl": "",
   "contactEmail": "",
   "contactNote": "Questions or comments about workshops, modules or badges? Ask in the AI Playground community on Discord.",
+  "contactNote_fr": "Des questions ou des commentaires sur les ateliers, les modules ou les badges? Posez-les à la communauté AI Playground sur Discord.",
   "activityBase": "activities/"
  },
  "badges": {
   "beginner": {
    "name": "Hands-on workshops",
+   "name_fr": "Ateliers pratiques",
    "tagline": "Two-hour, in-person sessions on campus where you try AI tools and build with them, with organizers on hand to help. No AI background needed.",
+   "tagline_fr": "Des séances de deux heures, en personne sur le campus, où vous essayez des outils d’IA et créez avec eux, avec l’aide de l’équipe sur place. Aucune connaissance en IA n’est nécessaire.",
    "format": "In person, biweekly in STEM 102",
+   "format_fr": "En personne, toutes les deux semaines au STEM 102",
    "commitment": "2 h per session",
+   "commitment_fr": "2 h par séance",
    "prereq": "None",
+   "prereq_fr": "Aucun",
    "requirements": [
     "Attend an AI Playground workshop",
     "Sign in at the session with your uOttawa student number",
     "Complete the in-session activity"
+   ],
+   "requirements_fr": [
+    "Participer à un atelier AI Playground",
+    "Signer la feuille de présence avec votre numéro étudiant de l’Université d’Ottawa",
+    "Faire l’activité proposée pendant la séance"
    ]
   },
   "intermediate": {
    "name": "Online modules",
+   "name_fr": "Modules en ligne",
    "tagline": "Self-paced, interactive modules that continue where the workshops stop. Each module has short activities you can open in your browser at any time.",
+   "tagline_fr": "Des modules interactifs à suivre à votre rythme, qui prennent le relais des ateliers. Chaque module comprend de courtes activités à ouvrir dans votre navigateur quand vous le voulez.",
    "format": "Online, self-paced",
+   "format_fr": "En ligne, à votre rythme",
    "commitment": "16 short activities",
+   "commitment_fr": "16 courtes activités",
    "prereq": "Beginner badge",
+   "prereq_fr": "Badge Débutant",
    "requirements": [
     "Hold the Beginner badge",
     "Complete every activity in the seven modules",
     "Submit the course completion form"
+   ],
+   "requirements_fr": [
+    "Détenir le badge Débutant",
+    "Faire toutes les activités des sept modules",
+    "Soumettre le formulaire d’achèvement"
    ]
   },
   "advanced": {
    "name": "Proficiency project",
+   "name_fr": "Projet de perfectionnement",
    "tagline": "Apply with a project idea. Selected students are invited to build it with a mentor, meet the milestones, and present their results.",
+   "tagline_fr": "Posez votre candidature avec une idée de projet. Les étudiantes et étudiants retenus sont invités à la réaliser avec l’aide d’un mentor, à respecter les jalons et à présenter leurs résultats.",
    "format": "Project, by invitation",
+   "format_fr": "Projet, sur invitation",
    "commitment": "One term",
+   "commitment_fr": "Un trimestre",
    "prereq": "Intermediate badge",
+   "prereq_fr": "Badge Intermédiaire",
    "requirements": [
     "Hold the Intermediate badge",
     "Apply and receive an invitation from the organizers",
     "Meet the milestones with your mentor",
     "Present at Demo Day",
     "Submit a short report and your code repository"
+   ],
+   "requirements_fr": [
+    "Détenir le badge Intermédiaire",
+    "Poser sa candidature et recevoir une invitation de l’équipe organisatrice",
+    "Respecter les jalons avec votre mentor",
+    "Présenter son projet à la journée de démonstration",
+    "Remettre un court rapport et le dépôt de code"
    ]
   }
  },
@@ -420,144 +477,185 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "w1",
    "title": "Introduction to Large Language Models",
+   "title_fr": "Introduction aux grands modèles de langage",
    "date": "2026-09-21",
    "time": "14:00–16:00",
+   "time_fr": "14 h à 16 h",
    "location": "STEM 102",
    "materials": [
     {
      "kind": "Slides",
      "title": "Creating an account on ChatGPT, Perplexity and Copilot",
+     "title_fr": "Créer un compte sur ChatGPT, Perplexity et Copilot",
      "url": "workshops/w1/1-creating-an-account.pdf",
-     "note": "PDF · 9 slides"
+     "note": "PDF · 9 slides",
+     "note_fr": "PDF · 9 diapositives · en anglais"
     },
     {
      "kind": "Slides",
      "title": "How to create effective prompts for large language models",
+     "title_fr": "Rédiger des requêtes efficaces pour les grands modèles de langage",
      "url": "workshops/w1/2-effective-prompts.pdf",
-     "note": "PDF · 10 slides"
+     "note": "PDF · 10 slides",
+     "note_fr": "PDF · 10 diapositives · en anglais"
     },
     {
      "kind": "Slides",
      "title": "Understanding AI limitations: ChatGPT, Perplexity and Copilot",
+     "title_fr": "Comprendre les limites de l’IA : ChatGPT, Perplexity et Copilot",
      "url": "workshops/w1/3-ai-limitations.pdf",
-     "note": "PDF · 11 slides"
+     "note": "PDF · 11 slides",
+     "note_fr": "PDF · 11 diapositives · en anglais"
     }
    ]
   },
   {
    "id": "w2",
    "title": "Coding Without Knowing How to Code",
+   "title_fr": "Programmer sans savoir programmer",
    "date": "2026-10-05",
    "time": "14:00–16:00",
+   "time_fr": "14 h à 16 h",
    "location": "STEM 102",
    "materials": [
     {
      "kind": "Slides",
      "title": "Setting up GitHub Copilot in Visual Studio Code",
+     "title_fr": "Configurer GitHub Copilot dans Visual Studio Code",
      "url": "workshops/w2/1-github-copilot-setup.pdf",
-     "note": "PDF · 8 slides"
+     "note": "PDF · 8 slides",
+     "note_fr": "PDF · 8 diapositives · en anglais"
     },
     {
      "kind": "Slides",
      "title": "Coding a game without knowing how to code",
+     "title_fr": "Programmer un jeu sans savoir programmer",
      "url": "workshops/w2/2-coding-a-game.pdf",
-     "note": "PDF · 12 slides"
+     "note": "PDF · 12 slides",
+     "note_fr": "PDF · 12 diapositives · en anglais"
     }
    ]
   },
   {
    "id": "w3",
    "title": "Advanced Uses of ChatGPT",
+   "title_fr": "Utilisations avancées de ChatGPT",
    "date": "2026-10-19",
    "time": "14:00–16:00",
+   "time_fr": "14 h à 16 h",
    "location": "STEM 102",
    "materials": [
     {
      "kind": "Slides",
      "title": "Advanced uses of ChatGPT for daily tasks and beyond",
+     "title_fr": "Utilisations avancées de ChatGPT pour les tâches quotidiennes et plus encore",
      "url": "workshops/w3/1-advanced-uses-of-chatgpt.pdf",
-     "note": "PDF · 28 slides"
+     "note": "PDF · 28 slides",
+     "note_fr": "PDF · 28 diapositives · en anglais"
     }
    ]
   },
   {
    "id": "w4",
    "title": "Introduction to Machine Learning",
+   "title_fr": "Introduction à l’apprentissage automatique",
    "date": "2026-11-02",
    "time": "14:00–16:00",
+   "time_fr": "14 h à 16 h",
    "location": "STEM 102",
    "materials": [
     {
      "kind": "Slides",
      "title": "Introduction to machine learning",
+     "title_fr": "Introduction à l’apprentissage automatique",
      "url": "workshops/w4/1-machine-learning.pdf",
-     "note": "PDF · 17 slides"
+     "note": "PDF · 17 slides",
+     "note_fr": "PDF · 17 diapositives · en anglais"
     },
     {
      "kind": "Slides",
      "title": "Deep learning",
+     "title_fr": "Apprentissage profond",
      "url": "workshops/w4/2-deep-learning.pdf",
-     "note": "PDF · 9 slides"
+     "note": "PDF · 9 slides",
+     "note_fr": "PDF · 9 diapositives · en anglais"
     },
     {
      "kind": "Slides",
      "title": "Introduction to support vector machines (SVM) and k-nearest neighbors (KNN)",
+     "title_fr": "Introduction aux machines à vecteurs de support (SVM) et aux k plus proches voisins (KNN)",
      "url": "workshops/w4/3-svm-and-knn.pdf",
-     "note": "PDF · 15 slides"
+     "note": "PDF · 15 slides",
+     "note_fr": "PDF · 15 diapositives · en anglais"
     }
    ]
   },
   {
    "id": "w5",
    "title": "Datasets and Traditional Learning",
+   "title_fr": "Jeux de données et apprentissage traditionnel",
    "date": "2026-11-16",
    "time": "14:00–16:00",
+   "time_fr": "14 h à 16 h",
    "location": "STEM 102",
    "materials": [
     {
      "kind": "Slides",
      "title": "Dataset importance for machine learning",
+     "title_fr": "L’importance des jeux de données en apprentissage automatique",
      "url": "workshops/w5/1-dataset-importance.pdf",
-     "note": "PDF · 6 slides"
+     "note": "PDF · 6 slides",
+     "note_fr": "PDF · 6 diapositives · en anglais"
     },
     {
      "kind": "Slides",
      "title": "Simple SVM project with the help of Copilot",
+     "title_fr": "Projet SVM simple avec l’aide de Copilot",
      "url": "workshops/w5/2-svm-with-copilot.pdf",
-     "note": "PDF · 11 slides"
+     "note": "PDF · 11 slides",
+     "note_fr": "PDF · 11 diapositives · en anglais"
     },
     {
      "kind": "Slides",
      "title": "Coding with a KNN algorithm",
+     "title_fr": "Programmer avec un algorithme KNN",
      "url": "workshops/w5/3-coding-with-knn.pdf",
-     "note": "PDF · 12 slides"
+     "note": "PDF · 12 slides",
+     "note_fr": "PDF · 12 diapositives · en anglais"
     }
    ]
   },
   {
    "id": "w6",
    "title": "Deep Learning Applications",
+   "title_fr": "Applications de l’apprentissage profond",
    "date": "2026-11-30",
    "time": "14:00–16:00",
+   "time_fr": "14 h à 16 h",
    "location": "STEM 102",
    "materials": [
     {
      "kind": "Slides",
      "title": "Handwritten digits recognition using an ANN",
+     "title_fr": "Reconnaissance de chiffres manuscrits à l’aide d’un réseau de neurones artificiels (ANN)",
      "url": "workshops/w6/1-ann-handwritten-digits.pdf",
-     "note": "PDF · 7 slides"
+     "note": "PDF · 7 slides",
+     "note_fr": "PDF · 7 diapositives · en anglais"
     },
     {
      "kind": "Slides",
      "title": "CNN bearing fault diagnosis",
+     "title_fr": "Diagnostic de défauts de roulements par CNN",
      "url": "workshops/w6/2-cnn-bearing-fault-diagnosis.pdf",
-     "note": "PDF · 16 slides"
+     "note": "PDF · 16 slides",
+     "note_fr": "PDF · 16 diapositives · en anglais"
     }
    ]
   },
   {
    "id": "w7",
    "title": "Deep Learning Bearing Diagnosis Case Study",
+   "title_fr": "Étude de cas : diagnostic de roulements par apprentissage profond",
    "date": "",
    "time": "",
    "location": "",
@@ -565,8 +663,10 @@ body.orgmode main{padding-bottom:140px}
     {
      "kind": "Notebook",
      "title": "Deep learning bearing diagnosis case study",
+     "title_fr": "Étude de cas : diagnostic de roulements par apprentissage profond",
      "url": "https://colab.research.google.com/drive/1_xtn03MFm1dhxVrtALqHpoWm2XV4U4kF?usp=sharing",
-     "note": "Google Colab"
+     "note": "Google Colab",
+     "note_fr": "Google Colab · en anglais"
     }
    ]
   }
@@ -575,17 +675,21 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "m1",
    "title": "Introduction to Large Language Models",
+   "title_fr": "Introduction aux grands modèles de langage",
    "summary": "Discover some AI platforms and their characteristics, how to choose a platform based on your needs, and prompting techniques that make your requests more successful.",
+   "summary_fr": "Découvrez quelques plateformes d’IA et leurs caractéristiques, apprenez à choisir une plateforme selon vos besoins et à rédiger des requêtes qui donnent de meilleurs résultats.",
    "activities": [
     {
      "code": "1.1",
      "title": "Comparison of AI Platforms",
+     "title_fr": "Comparaison des plateformes d’IA",
      "path": "m1-1",
      "slides": 14
     },
     {
      "code": "1.2",
      "title": "Prompting",
+     "title_fr": "Rédaction de requêtes",
      "path": "m1-2",
      "slides": 18
     }
@@ -596,23 +700,28 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "m2",
    "title": "Coding Without Knowing How to Code",
+   "title_fr": "Programmer sans savoir programmer",
    "summary": "Use GitHub Copilot to generate code, write your first Python program, and even create a mini game in Python.",
+   "summary_fr": "Utilisez GitHub Copilot pour générer du code, écrire votre premier programme en Python et même créer un mini-jeu en Python.",
    "activities": [
     {
      "code": "2.1",
      "title": "Getting Started with GitHub Copilot",
+     "title_fr": "Premiers pas avec GitHub Copilot",
      "path": "m2-1",
      "slides": 15
     },
     {
      "code": "2.2",
      "title": "Generate Your First Python Program",
+     "title_fr": "Générer votre premier programme Python",
      "path": "m2-2",
      "slides": 16
     },
     {
      "code": "2.3",
      "title": "Generate a Python Mini Game",
+     "title_fr": "Générer un mini-jeu en Python",
      "path": "m2-3",
      "slides": 18
     }
@@ -623,17 +732,21 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "m3",
    "title": "Advanced Uses of ChatGPT",
+   "title_fr": "Utilisations avancées de ChatGPT",
    "summary": "Go beyond basic prompts: automate daily tasks, replicate research, and learn a new language through voice conversations.",
+   "summary_fr": "Allez au-delà des requêtes de base : automatisez vos tâches quotidiennes, reproduisez des travaux de recherche et apprenez une nouvelle langue grâce aux conversations vocales.",
    "activities": [
     {
      "code": "3.1",
      "title": "Manage Your Daily Tasks Using ChatGPT (Paid Version)",
+     "title_fr": "Gérer vos tâches quotidiennes avec ChatGPT (version payante)",
      "path": "m3-1",
      "slides": 14
     },
     {
      "code": "3.2",
      "title": "Create Your Own GPT Model",
+     "title_fr": "Créer votre propre modèle GPT",
      "path": "m3-2",
      "slides": 18
     }
@@ -644,23 +757,28 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "m4",
    "title": "Introduction to Machine Learning",
+   "title_fr": "Introduction à l’apprentissage automatique",
    "summary": "What machine learning is, the different types it comes in, and how it is used in real life, from gaming and finance to healthcare and engineering.",
+   "summary_fr": "Ce qu’est l’apprentissage automatique, ses différents types et ses usages dans la vie réelle, du jeu vidéo et de la finance aux soins de santé et au génie.",
    "activities": [
     {
      "code": "4.1",
      "title": "What Is Machine Learning?",
+     "title_fr": "Qu’est-ce que l’apprentissage automatique?",
      "path": "m4-1",
      "slides": 23
     },
     {
      "code": "4.2",
      "title": "Shallow/Traditional Learning",
+     "title_fr": "Apprentissage superficiel ou traditionnel",
      "path": "m4-2",
      "slides": 20
     },
     {
      "code": "4.3",
      "title": "Deep Learning",
+     "title_fr": "Apprentissage profond",
      "path": "m4-3",
      "slides": 27
     }
@@ -671,17 +789,21 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "m5",
    "title": "Dataset Importance for Machine Learning",
+   "title_fr": "L’importance des jeux de données en apprentissage automatique",
    "summary": "Why datasets are the foundation of any machine learning project, how to find and choose the right dataset, and how data quality affects your model's performance.",
+   "summary_fr": "Pourquoi les jeux de données sont le fondement de tout projet d’apprentissage automatique, comment trouver et choisir le bon jeu de données, et comment la qualité des données influence la performance de votre modèle.",
    "activities": [
     {
      "code": "5.1",
      "title": "Understand Your Data",
+     "title_fr": "Comprendre vos données",
      "path": "m5-1",
      "slides": 23
     },
     {
      "code": "5.2",
      "title": "Prepare Your Data",
+     "title_fr": "Préparer vos données",
      "path": "m5-2",
      "slides": 20
     }
@@ -692,17 +814,21 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "m6",
    "title": "Traditional Learning – Practical Applications",
+   "title_fr": "Apprentissage traditionnel – applications pratiques",
    "summary": "Build real machine learning models through two projects: code a KNN algorithm that classifies bearing fault conditions from vibration data, and build an SVM classifier on the diabetes dataset with GitHub Copilot.",
+   "summary_fr": "Construisez de vrais modèles d’apprentissage automatique dans le cadre de deux projets : programmez un algorithme KNN qui classe des états de défaut de roulements à partir de données de vibration, puis construisez un classifieur SVM sur le jeu de données sur le diabète avec GitHub Copilot.",
    "activities": [
     {
      "code": "6.1",
      "title": "Coding with KNN",
+     "title_fr": "Programmer avec KNN",
      "path": "m6-1",
      "slides": 18
     },
     {
      "code": "6.2",
      "title": "Building an SVM Classifier with Copilot",
+     "title_fr": "Construire un classifieur SVM avec Copilot",
      "path": "m6-2",
      "slides": 19
     }
@@ -713,17 +839,21 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "m7",
    "title": "Deep Learning – Practical Applications",
+   "title_fr": "Apprentissage profond – applications pratiques",
    "summary": "Put deep learning to work through two projects: an artificial neural network (ANN) project and bearing fault diagnosis with a convolutional neural network (CNN).",
+   "summary_fr": "Mettez l’apprentissage profond en pratique dans le cadre de deux projets : un projet de réseau de neurones artificiels (ANN) et le diagnostic de défauts de roulements à l’aide d’un réseau de neurones convolutif (CNN).",
    "activities": [
     {
      "code": "7.1",
      "title": "ANN Project",
+     "title_fr": "Projet ANN",
      "path": "",
      "slides": 0
     },
     {
      "code": "7.2",
      "title": "CNN Bearing Fault Diagnosis",
+     "title_fr": "Diagnostic de défauts de roulements par CNN",
      "path": "",
      "slides": 0
     }
@@ -734,37 +864,56 @@ body.orgmode main{padding-bottom:140px}
  ],
  "project": {
   "teamSize": "1 to 3 students",
+  "teamSize_fr": "1 à 3 personnes",
   "deliverables": [
    "One-page project plan, agreed with your mentor",
    "Code repository with a README",
    "5-minute demo at Demo Day",
    "2–4 page report covering results and limitations"
   ],
+  "deliverables_fr": [
+   "Plan de projet d’une page, convenu avec votre mentor",
+   "Dépôt de code avec un fichier README",
+   "Démonstration de 5 minutes à la journée de démonstration",
+   "Rapport de 2 à 4 pages sur les résultats et les limites"
+  ],
   "submitUrl": "",
   "submitNote": "Invited teams receive the milestone submission link from their mentor. Teams submit once, listing every member's student number.",
+  "submitNote_fr": "Les équipes invitées reçoivent de leur mentor le lien pour soumettre leurs jalons. Chaque équipe soumet une seule fois, en indiquant le numéro étudiant de chaque membre.",
   "applyUrl": "",
   "applyDeadline": "",
   "applyNote": "Tell us what you would like to build, which modules you completed, and whether you have teammates. Organizers review every application and invite students based on fit and mentor availability.",
+  "applyNote_fr": "Dites-nous ce que vous aimeriez réaliser, quels modules vous avez terminés et si vous avez des coéquipiers. L’équipe organisatrice examine chaque candidature et invite des étudiantes et étudiants selon la pertinence du projet et la disponibilité des mentors.",
   "steps": [
    {
     "title": "Earn the Intermediate badge",
-    "detail": "Complete the online modules and submit the completion form."
+    "title_fr": "Obtenir le badge Intermédiaire",
+    "detail": "Complete the online modules and submit the completion form.",
+    "detail_fr": "Terminez les modules en ligne et soumettez le formulaire d’achèvement."
    },
    {
     "title": "Apply",
-    "detail": "Send a short application with your project idea and any teammates."
+    "title_fr": "Poser sa candidature",
+    "detail": "Send a short application with your project idea and any teammates.",
+    "detail_fr": "Envoyez une courte candidature décrivant votre idée de projet et, s’il y a lieu, vos coéquipiers."
    },
    {
     "title": "Get invited",
-    "detail": "Organizers review applications and invite selected students. Each invited team is paired with a mentor."
+    "title_fr": "Recevoir une invitation",
+    "detail": "Organizers review applications and invite selected students. Each invited team is paired with a mentor.",
+    "detail_fr": "L’équipe organisatrice examine les candidatures et invite les étudiantes et étudiants retenus. Chaque équipe invitée est jumelée à un mentor."
    },
    {
     "title": "Build",
-    "detail": "Work on your project over the term and meet the milestones with your mentor."
+    "title_fr": "Réaliser le projet",
+    "detail": "Work on your project over the term and meet the milestones with your mentor.",
+    "detail_fr": "Travaillez à votre projet pendant le trimestre et respectez les jalons avec votre mentor."
    },
    {
     "title": "Present and earn the badge",
-    "detail": "Present at Demo Day and hand in your report and code to receive the Advanced badge."
+    "title_fr": "Présenter et obtenir le badge",
+    "detail": "Present at Demo Day and hand in your report and code to receive the Advanced badge.",
+    "detail_fr": "Présentez votre projet à la journée de démonstration et remettez votre rapport et votre code pour recevoir le badge Avancé."
    }
   ]
  },
@@ -772,111 +921,166 @@ body.orgmode main{padding-bottom:140px}
   {
    "id": "p0",
    "name": "Applications close",
+   "name_fr": "Fin des candidatures",
    "due": "",
-   "detail": "Submit your application through the form above."
+   "detail": "Submit your application through the form above.",
+   "detail_fr": "Soumettez votre candidature au moyen du formulaire ci-dessus."
   },
   {
    "id": "p1",
    "name": "Invitations sent",
+   "name_fr": "Envoi des invitations",
    "due": "",
-   "detail": "Organizers email selected students and pair each team with a mentor."
+   "detail": "Organizers email selected students and pair each team with a mentor.",
+   "detail_fr": "L’équipe organisatrice écrit par courriel aux étudiantes et étudiants retenus et jumelle chaque équipe à un mentor."
   },
   {
    "id": "p2",
    "name": "Mid-term check-in",
+   "name_fr": "Suivi de mi-parcours",
    "due": "",
-   "detail": "A short meeting with your mentor. Bring a working baseline and your first results."
+   "detail": "A short meeting with your mentor. Bring a working baseline and your first results.",
+   "detail_fr": "Une courte rencontre avec votre mentor. Apportez un modèle de référence fonctionnel et vos premiers résultats."
   },
   {
    "id": "p3",
    "name": "Demo Day",
+   "name_fr": "Journée de démonstration",
    "due": "",
-   "detail": "Present your project in 5 minutes, followed by questions from students and faculty."
+   "detail": "Present your project in 5 minutes, followed by questions from students and faculty.",
+   "detail_fr": "Présentez votre projet en 5 minutes, puis répondez aux questions des étudiants et du corps professoral."
   },
   {
    "id": "p4",
    "name": "Final report",
+   "name_fr": "Rapport final",
    "due": "",
-   "detail": "Submit the report and repository. The Advanced badge is issued once both are reviewed."
+   "detail": "Submit the report and repository. The Advanced badge is issued once both are reviewed.",
+   "detail_fr": "Soumettez le rapport et le dépôt de code. Le badge Avancé est décerné une fois les deux examinés."
   }
  ],
  "briefs": [
   {
    "id": "b1",
    "title": "Bearing fault diagnosis from vibration data",
+   "title_fr": "Diagnostic de défauts de roulements à partir de données de vibration",
    "area": "Signals · Deep learning",
+   "area_fr": "Signaux · Apprentissage profond",
    "summary": "Extend the KNN and CNN activities from Modules 6 and 7: compare models on vibration data and explain which faults they confuse.",
+   "summary_fr": "Prolongez les activités KNN et CNN des modules 6 et 7 : comparez des modèles sur des données de vibration et expliquez quels défauts ils confondent.",
    "tools": [
     "Python",
     "scikit-learn",
     "PyTorch or Keras"
    ],
-   "data": "Start from the bearing dataset used in the modules."
+   "tools_fr": [
+    "Python",
+    "scikit-learn",
+    "PyTorch ou Keras"
+   ],
+   "data": "Start from the bearing dataset used in the modules.",
+   "data_fr": "Partez du jeu de données sur les roulements utilisé dans les modules."
   },
   {
    "id": "b2",
    "title": "A custom GPT for a course or club",
+   "title_fr": "Un GPT personnalisé pour un cours ou un club",
    "area": "Language models",
+   "area_fr": "Modèles de langage",
    "summary": "Build on Activity 3.2: design a GPT that helps with one real task, then test how often its answers are right.",
+   "summary_fr": "Appuyez-vous sur l’activité 3.2 : concevez un GPT qui aide à accomplir une tâche réelle, puis vérifiez à quelle fréquence ses réponses sont justes.",
    "tools": [
     "ChatGPT (paid)",
     "Your own documents"
    ],
-   "data": "Documents you have permission to use."
+   "tools_fr": [
+    "ChatGPT (payant)",
+    "Vos propres documents"
+   ],
+   "data": "Documents you have permission to use.",
+   "data_fr": "Des documents que vous avez la permission d’utiliser."
   },
   {
    "id": "b3",
    "title": "Clean data, better model",
+   "title_fr": "Des données propres, un meilleur modèle",
    "area": "Data",
+   "area_fr": "Données",
    "summary": "Pick a messy public dataset, apply what you learned in Module 5, and measure how much each preparation step changes the result.",
+   "summary_fr": "Choisissez un jeu de données public désordonné, appliquez ce que vous avez appris au module 5 et mesurez l’effet de chaque étape de préparation sur le résultat.",
    "tools": [
     "pandas",
     "scikit-learn",
     "GitHub Copilot"
    ],
-   "data": "Any open dataset you can describe in the proposal."
+   "tools_fr": [
+    "pandas",
+    "scikit-learn",
+    "GitHub Copilot"
+   ],
+   "data": "Any open dataset you can describe in the proposal.",
+   "data_fr": "Tout jeu de données ouvert que vous pouvez décrire dans votre proposition."
   },
   {
    "id": "b4",
    "title": "Bring your own idea",
+   "title_fr": "Proposez votre propre idée",
    "area": "Open",
+   "area_fr": "Libre",
    "summary": "Have a problem from a design project, co-op term or research lab? Pitch it in your proposal.",
+   "summary_fr": "Vous avez un problème tiré d’un projet de conception, d’un stage coop ou d’un laboratoire de recherche? Présentez-le dans votre proposition.",
    "tools": [
     "Your choice"
    ],
-   "data": "Describe your data source in the proposal."
+   "tools_fr": [
+    "Au choix"
+   ],
+   "data": "Describe your data source in the proposal.",
+   "data_fr": "Décrivez votre source de données dans la proposition."
   }
  ],
  "faqs": [
   {
    "id": "f1",
    "q": "Who can join?",
-   "a": "The AI Playground is open to all uOttawa students. Workshops welcome every year and program; online modules and projects follow the badge order."
+   "q_fr": "Qui peut participer?",
+   "a": "The AI Playground is open to all uOttawa students. Workshops welcome every year and program; online modules and projects follow the badge order.",
+   "a_fr": "AI Playground est ouvert à toute la population étudiante de l’Université d’Ottawa. Les ateliers accueillent toutes les années d’études et tous les programmes; les modules en ligne et les projets suivent l’ordre des badges."
   },
   {
    "id": "f2",
    "q": "Do I need to know how to code?",
-   "a": "No previous experience required. Module 2 shows you how to generate code with GitHub Copilot, even if you have never programmed."
+   "q_fr": "Dois-je savoir programmer?",
+   "a": "No previous experience required. Module 2 shows you how to generate code with GitHub Copilot, even if you have never programmed.",
+   "a_fr": "Aucune expérience préalable n’est requise. Le module 2 vous montre comment générer du code avec GitHub Copilot, même si vous n’avez jamais programmé."
   },
   {
    "id": "f3",
    "q": "Do I need paid tools?",
-   "a": "Most activities use free tools. Activity 3.1 uses the paid version of ChatGPT; you can still follow along without it. Students can get GitHub Copilot free through GitHub Education."
+   "q_fr": "Ai-je besoin d’outils payants?",
+   "a": "Most activities use free tools. Activity 3.1 uses the paid version of ChatGPT; you can still follow along without it. Students can get GitHub Copilot free through GitHub Education.",
+   "a_fr": "La plupart des activités utilisent des outils gratuits. L’activité 3.1 utilise la version payante de ChatGPT; vous pouvez quand même la suivre sans abonnement. Les étudiantes et étudiants peuvent obtenir GitHub Copilot gratuitement grâce à GitHub Education."
   },
   {
    "id": "f6",
    "q": "How do I join the proficiency project?",
-   "a": "It is by invitation. Once you hold the Intermediate badge, apply with a project idea. Organizers review applications and invite students based on fit and mentor availability."
+   "q_fr": "Comment participer au projet de perfectionnement?",
+   "a": "It is by invitation. Once you hold the Intermediate badge, apply with a project idea. Organizers review applications and invite students based on fit and mentor availability.",
+   "a_fr": "La participation se fait sur invitation. Une fois que vous détenez le badge Intermédiaire, posez votre candidature avec une idée de projet. L’équipe organisatrice examine les candidatures et invite des étudiantes et étudiants selon la pertinence du projet et la disponibilité des mentors."
   },
   {
    "id": "f4",
    "q": "What is a CEED badge?",
-   "a": "A digital credential that records a skill you demonstrated. AI Playground has three levels: Beginner, Intermediate and Advanced. Each level requires the one before it."
+   "q_fr": "Qu’est-ce qu’un badge du CEED?",
+   "a": "A digital credential that records a skill you demonstrated. AI Playground has three levels: Beginner, Intermediate and Advanced. Each level requires the one before it.",
+   "a_fr": "Un titre numérique qui atteste une compétence dont vous avez fait la démonstration. AI Playground compte trois niveaux : Débutant, Intermédiaire et Avancé. Chaque niveau exige le précédent."
   },
   {
    "id": "f5",
    "q": "Where do I ask questions?",
-   "a": "In the AI Playground community on Discord. Organizers post workshop announcements there too."
+   "q_fr": "Où poser mes questions?",
+   "a": "In the AI Playground community on Discord. Organizers post workshop announcements there too.",
+   "a_fr": "Dans la communauté AI Playground sur Discord. L’équipe organisatrice y publie aussi les annonces des ateliers."
   }
  ],
  "directors": [
@@ -884,24 +1088,34 @@ body.orgmode main{padding-bottom:140px}
    "id": "d1",
    "name": "Patrick Dumond",
    "role": "Director",
+   "role_fr": "Directeur",
    "affiliation": "Professor, School of Engineering Design and Teaching Innovation",
+   "affiliation_fr": "Professeur, École de conception et d’innovation pédagogique en génie",
    "years": "",
    "photo": "img/team/patrick-dumond.jpg",
    "link": "https://www.dumonddesign.com/about-me",
    "bio": [
     "Patrick Dumond is a full professor in the School of Engineering Design and Teaching Innovation at the University of Ottawa. He holds a B.A.Sc., an M.A.Sc. and a Ph.D. in Mechanical Engineering from the University of Ottawa, and joined its Department of Mechanical Engineering in 2016. His group, the Dumond Design Lab, works on machine condition monitoring, vibrations and acoustics, and engineering education, including machine learning for mechanical sensor data. A strong believer in experiential learning, he was involved in developing the Centre for Entrepreneurship and Engineering Design (CEED)."
+   ],
+   "bio_fr": [
+    "Patrick Dumond est professeur titulaire à l’École de conception et d’innovation pédagogique en génie de l’Université d’Ottawa. Il est titulaire d’un B.Sc.A., d’une M.Sc.A. et d’un doctorat en génie mécanique de l’Université d’Ottawa, et s’est joint au Département de génie mécanique de l’Université en 2016. Son groupe, le Dumond Design Lab, travaille sur la surveillance de l’état des machines, les vibrations et l’acoustique ainsi que la formation en génie, notamment sur l’apprentissage automatique appliqué aux données de capteurs mécaniques. Convaincu de la valeur de l’apprentissage expérientiel, il a participé à la mise sur pied du Centre d’entrepreneuriat et de conception en ingénierie (CEED)."
    ]
   },
   {
    "id": "d2",
    "name": "Yiwei Lu",
    "role": "Director",
+   "role_fr": "Directeur",
    "affiliation": "Assistant Professor, School of Engineering Design and Teaching Innovation",
+   "affiliation_fr": "Professeur adjoint, École de conception et d’innovation pédagogique en génie",
    "years": "",
    "photo": "img/team/yiwei-lu.jpg",
    "link": "https://yiweilu3.github.io/",
    "bio": [
     "Yiwei Lu is an assistant professor at the University of Ottawa, cross-appointed to the School of Engineering Design and Teaching Innovation and the School of Electrical Engineering and Computer Science. He directs the Safe ML Lab and is a faculty affiliate at the Vector Institute. His research is on trustworthy machine learning, including data poisoning, memorization in neural networks and the interpretability of large language models. He received his Ph.D. in computer science from the University of Waterloo."
+   ],
+   "bio_fr": [
+    "Yiwei Lu est professeur adjoint à l’Université d’Ottawa, où il est rattaché conjointement à l’École de conception et d’innovation pédagogique en génie et à l’École de science informatique et de génie électrique. Il dirige le Safe ML Lab et est membre affilié du corps professoral de l’Institut Vecteur. Ses recherches portent sur l’apprentissage automatique digne de confiance, notamment l’empoisonnement de données, la mémorisation dans les réseaux de neurones et l’interprétabilité des grands modèles de langage. Il a obtenu son doctorat en informatique à l’Université de Waterloo."
    ]
   }
  ],
@@ -910,32 +1124,49 @@ body.orgmode main{padding-bottom:140px}
    "id": "o1",
    "name": "Mert (Matt) Sehri",
    "role": "Lead Instructor / Workshop Creator",
+   "role_fr": "Formateur principal et concepteur d’ateliers",
    "years": "Jan 2025 – present",
+   "years_fr": "janv. 2025 – aujourd’hui",
    "photo": "img/team/mert-sehri.jpg",
    "bio": [
     "Dr. Mert Sehri has a PhD in Mechanical Engineering at the University of Ottawa, with a research focus on data collection for machinery components and the application of artificial intelligence (AI) to machine signals and medical imaging classification. His goal is to bridge the gap between engineers, data scientists, and computer scientists to allow the effective integration of AI into industry.",
     "Throughout his research career he has published 20 journal papers, 8 conference papers, and 8 publicly available datasets, contributing to the fields of engineering and AI through high-impact venues. In parallel with his research, Mert and his team have been developing hands-on workshops through the AI Playground initiative to raise awareness of practical and educational applications of AI.",
     "While many people believe they already know how to use large language models, these workshops demonstrate that there is much more to learn. The sessions are custom-tailored to attendees’ backgrounds and needs, ensuring relevant, practical, and accessible AI education for diverse audiences."
+   ],
+   "bio_fr": [
+    "Mert Sehri est titulaire d’un doctorat en génie mécanique de l’Université d’Ottawa. Ses recherches portent sur la collecte de données sur les composants de machines et sur l’application de l’intelligence artificielle (IA) à la classification des signaux de machines et de l’imagerie médicale. Son objectif est de rapprocher les ingénieurs, les scientifiques des données et les informaticiens afin de permettre une intégration efficace de l’IA dans l’industrie.",
+    "Au cours de sa carrière en recherche, il a publié 20 articles de revue, 8 articles de conférence et 8 jeux de données accessibles au public, contribuant ainsi aux domaines du génie et de l’IA dans des publications à fort impact. Parallèlement à ses recherches, Mert et son équipe conçoivent des ateliers pratiques dans le cadre de l’initiative AI Playground afin de faire connaître les applications pratiques et éducatives de l’IA.",
+    "Bien des gens croient déjà savoir utiliser les grands modèles de langage, mais ces ateliers montrent qu’il reste beaucoup à apprendre. Les séances sont adaptées au parcours et aux besoins des participantes et participants, pour offrir une formation en IA pertinente, pratique et accessible à des publics variés."
    ]
   },
   {
    "id": "o2",
    "name": "Salim Allal",
    "role": "Marketing",
+   "role_fr": "Marketing",
    "years": "Sep 2026 – present",
+   "years_fr": "sept. 2026 – aujourd’hui",
    "photo": "img/team/salim-allal.jpg",
    "bio": [
     "Salim Allal is a third-year undergraduate student in Computer Engineering. He is responsible for translating asynchronous modules to French and advertising AI Playground to the faculty."
+   ],
+   "bio_fr": [
+    "Salim Allal est étudiant de troisième année au premier cycle en génie informatique. Il est responsable de la traduction des modules asynchrones en français et de la promotion d’AI Playground auprès de la faculté."
    ]
   },
   {
    "id": "o3",
    "name": "Yi Wang",
    "role": "Marketing",
+   "role_fr": "Marketing",
    "years": "Sep 2026 – present",
+   "years_fr": "sept. 2026 – aujourd’hui",
    "photo": "img/team/yi-wang.jpg",
    "bio": [
     "Yi Wang is a PhD student studying AI adoption among people with invisible disabilities, with a focus on how human-centred and co-design approaches can inform inclusive AI literacy. Her interdisciplinary communication background shapes her interest in connecting research with practical learning. At AI Playground, she contributes to outreach and cross-departmental communication to broaden the workshops’ reach, while seeking to better understand the needs of students from diverse academic backgrounds. She also hopes to incorporate accessibility-related insights from her research into future workshop content."
+   ],
+   "bio_fr": [
+    "Yi Wang est étudiante au doctorat. Elle étudie l’adoption de l’IA par les personnes ayant un handicap invisible et s’intéresse particulièrement à la façon dont les approches centrées sur l’humain et la coconception peuvent favoriser une littératie en IA inclusive. Sa formation interdisciplinaire en communication nourrit son intérêt pour les liens entre la recherche et l’apprentissage pratique. À AI Playground, elle contribue au rayonnement et à la communication entre les départements afin d’élargir la portée des ateliers, tout en cherchant à mieux comprendre les besoins des étudiantes et étudiants de divers horizons universitaires. Elle espère aussi intégrer au contenu des futurs ateliers des observations sur l’accessibilité tirées de ses recherches."
    ]
   }
  ],
@@ -944,40 +1175,60 @@ body.orgmode main{padding-bottom:140px}
    "id": "a1",
    "name": "Niousha Khalilian",
    "role": "Instructor / Workshop Creator",
+   "role_fr": "Formatrice et conceptrice d’ateliers",
    "years": "Jan 2025 – Aug 2026",
+   "years_fr": "janv. 2025 – août 2026",
    "photo": "img/team/niousha-khalilian.jpg",
    "bio": [
     "Niousha Khalilian is a recent master’s graduate in Biomedical Engineering, with a focus on developing AI algorithms to solve medical problems. She helped run the AI Playground alongside Mert, ensuring that each participant receives a custom-tailored learning experience based on their background and needs."
+   ],
+   "bio_fr": [
+    "Niousha Khalilian a récemment obtenu une maîtrise en génie biomédical, axée sur le développement d’algorithmes d’IA pour résoudre des problèmes médicaux. Elle a contribué à l’animation d’AI Playground aux côtés de Mert, en veillant à ce que chaque participante et participant vive une expérience d’apprentissage adaptée à son parcours et à ses besoins."
    ]
   },
   {
    "id": "a2",
    "name": "Karen Hakko",
    "role": "Instructor",
+   "role_fr": "Formatrice",
    "years": "Oct 2025 – Mar 2026",
+   "years_fr": "oct. 2025 – mars 2026",
    "photo": "img/team/karen-hakko.jpg",
    "bio": [
     "Karen Hakko is a master’s student in Biomedical Engineering, focused on applying artificial intelligence to medical signals specifically ECG signals for the diagnosis of heart conditions. She also assists with the AI Playground workshops."
+   ],
+   "bio_fr": [
+    "Karen Hakko est étudiante à la maîtrise en génie biomédical. Elle s’intéresse à l’application de l’intelligence artificielle aux signaux médicaux, plus précisément aux signaux d’ECG pour le diagnostic des maladies cardiaques. Elle prête aussi main-forte aux ateliers AI Playground."
    ]
   },
   {
    "id": "a3",
    "name": "Efe Cakir",
    "role": "Instructor",
+   "role_fr": "Formateur",
    "years": "Oct 2025 – Mar 2026",
+   "years_fr": "oct. 2025 – mars 2026",
    "photo": "img/team/efe-cakir.jpg",
    "bio": [
     "Efe Cakir is a master’s student in Mechanical Engineering, focused on utilizing artificial intelligence in machinery for feature analysis. He also assists with AI Playground workshops."
+   ],
+   "bio_fr": [
+    "Efe Cakir est étudiant à la maîtrise en génie mécanique. Il s’intéresse à l’utilisation de l’intelligence artificielle pour l’analyse des caractéristiques des machines. Il prête aussi main-forte aux ateliers AI Playground."
    ]
   },
   {
    "id": "a4",
    "name": "Audrey Ann Bleau-Brousseau",
    "role": "Instructor",
+   "role_fr": "Formatrice",
    "years": "Oct 2025 – Mar 2026",
+   "years_fr": "oct. 2025 – mars 2026",
    "photo": "img/team/audrey-ann-bleau-brousseau.jpg",
    "bio": [
     "Audrey Ann Bleau-Brousseau is a master’s student in Mechanical Engineering, focused on roller coaster signal analysis using artificial intelligence. She also assists with the AI Playground workshops."
+   ],
+   "bio_fr": [
+    "Audrey Ann Bleau-Brousseau est étudiante à la maîtrise en génie mécanique. Elle s’intéresse à l’analyse des signaux de montagnes russes à l’aide de l’intelligence artificielle. Elle prête aussi main-forte aux ateliers AI Playground."
    ]
   }
  ]
@@ -1000,19 +1251,146 @@ var draft = null, orgOn = false, art = null, readOnlyHit = false;
 var VIEWS = ["home","workshops","modules","module","project","team"];
 var LEVELS = {beginner:{n:1,t:"t1",label:"Beginner",view:"workshops"},intermediate:{n:2,t:"t2",label:"Intermediate",view:"modules"},advanced:{n:3,t:"t3",label:"Advanced",view:"project"}};
 var DISCORD_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 -.2 13.5.2 18a19.7 19.7 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.6ZM8.3 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>';
-var CIRCUIT_SVG = '<svg class="circuit" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M20 10v30h40v40"/><circle cx="60" cy="92" r="8"/><path d="M90 10v20h20"/><circle cx="20" cy="10" r="6"/><circle cx="110" cy="30" r="6"/></svg>';
 
-function S(){ return orgOn ? draft : state; }
+// ---------- language (English and French) ----------
+// Content: any field in the data block can have a French twin with the same name plus "_fr" ("title" and "title_fr").
+// When French is selected the twin is shown; a field without a twin stays in English.
+// Interface text: the English sentence is the key in FR below. A sentence missing from FR stays in English.
+var LKEY = "aipg-lang";
+var FR = {
+  // top bar and footer
+  "AI Playground home":"Accueil d’AI Playground", "uOttawa Engineering":"Génie uOttawa",
+  "Home":"Accueil", "Workshops":"Ateliers", "Online modules":"Modules en ligne", "Proficiency project":"Projet de perfectionnement", "Team":"Équipe",
+  "uOttawa Faculty of Engineering":"Faculté de génie de l’Université d’Ottawa",
+  "AI Playground · Faculty of Engineering, University of Ottawa":"AI Playground · Faculté de génie, Université d’Ottawa",
+  "CEED badge pathway: Beginner → Intermediate → Advanced":"Parcours des badges du CEED : Débutant → Intermédiaire → Avancé",
+  "The AI Playground at uOttawa Engineering: hands-on workshops, self-paced online modules and a proficiency project along the CEED badge pathway.":"AI Playground à la Faculté de génie de l’Université d’Ottawa : des ateliers pratiques, des modules en ligne à suivre à son rythme et un projet de perfectionnement, le long du parcours des badges du CEED.",
+  "Auto":"Auto", "Light":"Clair", "Dark":"Sombre", "Colour theme: {x}. Click to change.":"Thème de couleur : {x}. Cliquez pour changer.",
+  // shared
+  "Beginner":"Débutant", "Intermediate":"Intermédiaire", "Advanced":"Avancé",
+  "CEED badge":"Badge du CEED", "Level {n}":"Niveau {n}", "Format":"Format", "Time":"Durée", "Requires":"Préalable",
+  "How to earn the {level} badge":"Comment obtenir le badge {level}", "What comes next":"La suite",
+  "Date TBA":"Date à venir", "TBA":"À venir", "Note":"Remarque", "Coming soon":"À venir",
+  "Join us on Discord":"Joignez-vous à nous sur Discord", "Join the community on Discord":"Joindre la communauté sur Discord",
+  "Questions? Comments?":"Des questions? Des commentaires?",
+  // home
+  "Next workshop":"Prochain atelier", "Register":"S’inscrire", "All workshops":"Tous les ateliers",
+  "Workshop {n}: {title}":"Atelier {n} : {title}", "Workshop {n}":"Atelier {n}",
+  "Workshops are held biweekly in STEM 102. The next date is announced on Discord.":"Les ateliers ont lieu toutes les deux semaines au STEM 102. La prochaine date est annoncée sur Discord.",
+  "Get announcements":"Recevoir les annonces", "Workshop slides":"Diapositives des ateliers",
+  "See workshops":"Voir les ateliers", "See modules":"Voir les modules", "See project details":"Voir les détails du projet",
+  "Start the online modules":"Commencer les modules en ligne", "An initiative of":"Une initiative de",
+  "AI Playground logo: a brain drawn as a playground with a slide, swings and a seesaw":"Logo d’AI Playground : un cerveau dessiné comme un terrain de jeu, avec une glissoire, des balançoires et une bascule",
+  "Three levels, one path":"Trois niveaux, un parcours",
+  "Each level builds on the one before it. Finish a level to earn its CEED badge and unlock the next.":"Chaque niveau s’appuie sur le précédent. Terminez un niveau pour obtenir son badge du CEED et accéder au suivant.",
+  "Questions":"Questions", "No questions yet.":"Aucune question pour l’instant.",
+  // workshops
+  "Slides updated {date}":"Diapositives mises à jour le {date}", "Event poster for {title}":"Affiche de l’événement : {title}", "Open the full poster":"Ouvrir l’affiche complète",
+  "Slides":"Diapositives", "Notebook":"Carnet", "Slides coming soon":"Diapositives à venir", "Code & notebook":"Code et carnet", "Materials coming soon":"Matériel à venir", "Materials coming soon.":"Matériel à venir.",
+  "Upcoming sessions":"Prochaines séances",
+  "Workshops are held biweekly in STEM 102 and are open to all uOttawa students. Bring a laptop.":"Les ateliers ont lieu toutes les deux semaines au STEM 102 et sont ouverts à toute la population étudiante de l’Université d’Ottawa. Apportez un ordinateur portable.",
+  "The next date will be announced on Discord and posted here.":"La prochaine date sera annoncée sur Discord et affichée ici.",
+  "Get announcements on Discord":"Recevoir les annonces sur Discord",
+  "Workshop slides and materials":"Diapositives et matériel des ateliers",
+  "Slides and notebooks from each workshop, so you can catch up or review.":"Les diapositives et les carnets de chaque atelier, pour vous rattraper ou réviser. Les documents sont en anglais.",
+  "Slides appear here after each workshop.":"Les diapositives sont publiées ici après chaque atelier.",
+  "With the Beginner badge, continue with the online modules: short interactive activities you can do at your own pace.":"Avec le badge Débutant, poursuivez avec les modules en ligne : de courtes activités interactives à faire à votre rythme.",
+  "See the online modules":"Voir les modules en ligne",
+  // modules
+  "{n} activity":"{n} activité", "{n} activities":"{n} activités", "{a}/{b} done":"{a}/{b} terminées", "{a} of {b} activities done":"{a} activités terminées sur {b}",
+  "Modules":"Modules",
+  "The topics are organized as modules. Open one to see its activities; each activity opens in a new tab. Check back regularly as new modules are added.":"Les sujets sont organisés en modules. Ouvrez un module pour voir ses activités; chaque activité s’ouvre dans un nouvel onglet. Revenez régulièrement : de nouveaux modules s’ajoutent. Les activités sont en anglais pour le moment.",
+  "Modules will be posted here.":"Les modules seront affichés ici.",
+  "Your \"done\" ticks are saved in this browser only.":"Vos coches « Terminé » sont enregistrées dans ce navigateur seulement.",
+  "Finished every module?":"Vous avez terminé tous les modules?",
+  "Submit the completion form to receive the Intermediate badge. You can then propose a proficiency project.":"Soumettez le formulaire d’achèvement pour recevoir le badge Intermédiaire. Vous pourrez ensuite proposer un projet de perfectionnement.",
+  "Submit completion form":"Soumettre le formulaire d’achèvement", "Completion form coming soon":"Formulaire d’achèvement à venir",
+  "This module was not found.":"Ce module est introuvable.", "Back to all modules":"Retour à tous les modules",
+  "Start activity":"Commencer l’activité", "Done":"Terminé", "Plays on the published site":"Disponible sur le site publié",
+  "Interactive · {n} slides":"Interactif · {n} diapositives · en anglais", "Resources consulted":"Ressources consultées",
+  "All modules":"Tous les modules", "Module {n}":"Module {n}", "Module {n} of {m}":"Module {n} de {m}", "CEED Intermediate":"CEED Intermédiaire",
+  "Preview":"Aperçu",
+  "This private preview does not include the activity files, so the buttons are inactive. On the published site, each button opens the interactive activity (slides with narration) in a new tab.":"Cet aperçu privé ne contient pas les fichiers des activités : les boutons sont donc inactifs. Sur le site publié, chaque bouton ouvre l’activité interactive (diapositives avec narration) dans un nouvel onglet.",
+  "Activities":"Activités",
+  "Complete the following activities to learn more. Each one opens in a new tab and works on computers and phones.":"Faites les activités suivantes pour en apprendre davantage. Chacune s’ouvre dans un nouvel onglet et fonctionne sur ordinateur et sur téléphone. Les activités sont en anglais pour le moment.",
+  // project
+  "Data:":"Données :", "Applications close {date}.":"Date limite pour poser sa candidature : {date}.",
+  "The next application round will be announced on Discord.":"La prochaine période de candidature sera annoncée sur Discord.",
+  "Apply for a project":"Poser sa candidature", "Apply now":"Postuler maintenant", "Applications open soon":"Candidatures bientôt ouvertes", "Ask on Discord":"Poser une question sur Discord",
+  "What invited teams hand in":"Ce que remettent les équipes invitées", "Team size: {x}":"Taille de l’équipe : {x}", "Submit a milestone":"Soumettre un jalon",
+  "How it works":"Fonctionnement",
+  "The proficiency project is by invitation. Students who hold the Intermediate badge apply, and the organizers invite the students they can mentor this round.":"Le projet de perfectionnement se fait sur invitation. Les étudiantes et étudiants qui détiennent le badge Intermédiaire posent leur candidature, et l’équipe organisatrice invite celles et ceux qu’elle peut encadrer pendant ce cycle.",
+  "Milestones":"Jalons", "Dates for the next project round are posted here and on Discord.":"Les dates du prochain cycle de projets sont affichées ici et sur Discord.", "Milestones will be posted here.":"Les jalons seront affichés ici.",
+  "Project ideas":"Idées de projet",
+  "Starting points that build on the modules. Mention one in your application, adapt it, or propose your own.":"Des points de départ qui s’appuient sur les modules. Mentionnez-en une dans votre candidature, adaptez-la ou proposez la vôtre.",
+  "Project ideas will be posted here.":"Les idées de projet seront affichées ici.",
+  // team
+  "Headshot of {name}":"Portrait de {name}", "Name to come":"Nom à venir", "Profile":"Profil",
+  "The people behind the AI Playground workshops and online modules.":"Les personnes derrière les ateliers et les modules en ligne d’AI Playground.",
+  "Directors":"Direction", "Members":"Membres", "Members will be listed here soon.":"Les membres seront bientôt présentés ici.",
+  "Past instructors and alumni":"Anciennes et anciens membres", "Past instructors will be listed here.":"Les anciennes et anciens membres seront présentés ici."
+};
+function pickLang(){
+  var q = /[?&]lang=(en|fr)\b/i.exec(location.search || "");
+  if (q) return q[1].toLowerCase();
+  try{ var v = localStorage.getItem(LKEY); if (v==="en" || v==="fr") return v; }catch(e){}
+  return /^fr\b/i.test(navigator.language || "") ? "fr" : "en";
+}
+var LANG = pickLang();
+function t(s, v){
+  var r = (LANG==="fr" && Object.prototype.hasOwnProperty.call(FR, s)) ? FR[s] : s;
+  return v ? r.replace(/\{(\w+)\}/g, function(m,k){ return v[k]==null ? "" : v[k]; }) : r;
+}
+function localize(o){
+  if (Array.isArray(o)) return o.map(localize);
+  if (!o || typeof o !== "object") return o;
+  var r = {};
+  Object.keys(o).forEach(function(k){ if (!/_fr$/.test(k)) r[k] = localize(o[k]); });
+  Object.keys(o).forEach(function(k){
+    var v = o[k];
+    if (/_fr$/.test(k) && v != null && v !== "" && !(Array.isArray(v) && !v.length)) r[k.slice(0,-3)] = localize(v);
+  });
+  return r;
+}
+var stateFr = null;
+function applyLang(){
+  var other = LANG==="fr" ? "en" : "fr";
+  document.documentElement.lang = LANG==="fr" ? "fr-CA" : "en";
+  document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.getAttribute("data-t")); });
+  document.querySelectorAll("[data-t-label]").forEach(function(el){ el.setAttribute("aria-label", t(el.getAttribute("data-t-label"))); });
+  document.querySelectorAll("[data-t-alt]").forEach(function(el){ el.setAttribute("alt", t(el.getAttribute("data-t-alt"))); });
+  var b = document.getElementById("langbtn"), name = other==="fr" ? "Français" : "English";
+  if (b){ b.textContent = other.toUpperCase(); b.setAttribute("href","?lang="+other+(location.hash||"")); b.setAttribute("hreflang",other); b.setAttribute("lang",other); b.setAttribute("aria-label",name); b.setAttribute("title",name); }
+  var d = document.querySelector('meta[name="description"]');
+  if (d){ if (!d.getAttribute("data-en")) d.setAttribute("data-en", d.getAttribute("content")); d.setAttribute("content", t(d.getAttribute("data-en"))); }
+}
+function setLang(l){
+  LANG = l;
+  try{ localStorage.setItem(LKEY, l); }catch(e){}
+  try{ history.replaceState(null, "", "?lang="+l+(location.hash||"")); }catch(e){}
+  applyLang(); applyTheme(getTheme()); render();
+}
+
+function S(){ return orgOn ? draft : (LANG==="fr" ? (stateFr || (stateFr = localize(state))) : state); }
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
 function url(u){ return /^https?:\/\//i.test(String(u||"").trim()) ? String(u).trim() : ""; }
 function imgSrc(u){ u = String(u||"").trim(); return /^(https?:\/\/|data:image\/|img\/)/i.test(u) ? u : ""; }
-var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var MON = {en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], fr:["janv.","févr.","mars","avr.","mai","juin","juill.","août","sept.","oct.","nov.","déc."]};
+var MONTH = {en:["January","February","March","April","May","June","July","August","September","October","November","December"], fr:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]};
+var DAY = {en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], fr:["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"]};
 function pd(d){ if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null; var p=d.split("-").map(Number); return new Date(p[0],p[1]-1,p[2]); }
-function today(){ var t=new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); }
-function longDate(d){ var x=pd(d); return x ? DOW[x.getDay()]+" "+MON[x.getMonth()]+" "+x.getDate()+", "+x.getFullYear() : "Date TBA"; }
-function shortDate(d){ var x=pd(d); return x ? MON[x.getMonth()]+" "+x.getDate()+", "+x.getFullYear() : ""; }
+function today(){ var x=new Date(); return new Date(x.getFullYear(),x.getMonth(),x.getDate()); }
+function frDay(x){ return x.getDate()===1 ? "1er" : x.getDate(); }
+function longDate(d){
+  var x = pd(d); if (!x) return t("Date TBA");
+  return LANG==="fr" ? DAY.fr[x.getDay()]+" "+frDay(x)+" "+MONTH.fr[x.getMonth()]+" "+x.getFullYear()
+                     : DAY.en[x.getDay()]+", "+MONTH.en[x.getMonth()]+" "+x.getDate()+", "+x.getFullYear();
+}
+function shortDate(d){
+  var x = pd(d); if (!x) return "";
+  return LANG==="fr" ? frDay(x)+" "+MON.fr[x.getMonth()]+" "+x.getFullYear() : MON.en[x.getMonth()]+" "+x.getDate()+", "+x.getFullYear();
+}
 function isPast(d){ var x=pd(d); return x ? x < today() : false; }
 function list(a){ return Array.isArray(a) ? a : []; }
 function byDate(a,b){ return (a.date||"9999").localeCompare(b.date||"9999"); }
@@ -1027,51 +1405,53 @@ function addBtn(kind, listKey, label){ return '<button type="button" class="edbt
 
 // ---------- shared pieces ----------
 function hex(level, size){ var L=LEVELS[level]; return '<span class="hex '+L.t+(size?' '+size:'')+'" aria-hidden="true">'+L.n+'</span>'; }
-function chips(a){ a=list(a); return a.length ? '<div class="chips">'+a.map(function(t){return '<span class="chip">'+esc(t)+'</span>';}).join("")+'</div>' : ""; }
+function chips(a){ a=list(a); return a.length ? '<div class="chips">'+a.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join("")+'</div>' : ""; }
 function linkBtn(href, text, cls, missing){
   var u = url(href);
   return u ? '<a class="btn '+cls+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(text)+'</a>'
-           : '<span class="btn '+cls+'" aria-disabled="true">'+esc(missing||text+" soon")+'</span>';
+           : '<span class="btn '+cls+'" aria-disabled="true">'+esc(missing||text)+'</span>';
 }
 function discordBtn(label, cls){
   var u = url(S().site.discordUrl);
-  return u ? '<a class="btn discord '+(cls||"")+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+DISCORD_SVG+esc(label||"Join us on Discord")+'</a>' : "";
+  return u ? '<a class="btn discord '+(cls||"")+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+DISCORD_SVG+esc(label||t("Join us on Discord"))+'</a>' : "";
 }
 function announce(){
   var a = S().site.announcement;
-  return a ? '<div class="announce" role="note"><span class="eyebrow">Note</span><span>'+esc(a)+'</span></div>' : "";
+  return a ? '<div class="announce" role="note"><span class="eyebrow">'+t("Note")+'</span><span>'+esc(a)+'</span></div>' : "";
 }
-function communityCard(title){
-  var site = S().site;
-  return '<div class="card community"><div><h3>'+esc(title||"Questions? Comments?")+'</h3><p class="muted" style="margin-top:6px">'+esc(site.contactNote)+'</p></div>'+
-    '<div class="btn-row" style="flex:0 1 auto">'+discordBtn("Join the community on Discord")+
-    (site.contactEmail ? '<span class="copy">'+esc(site.contactEmail)+'</span>' : "")+'</div>'+
-    '<div class="org">'+edBtn("site",'data-obj="site"',"Edit site text and links")+'</div></div>';
+function secHead(title, text, extra){
+  return '<div class="sec-head"><div><h2>'+title+'</h2>'+(text?'<p>'+text+'</p>':'')+'</div>'+(extra||'')+'</div>';
+}
+// Shown once, in the footer of every page.
+function footCta(){
+  var site = S().site, btn = discordBtn(t("Join the community on Discord"));
+  if (!btn && !site.contactEmail) return "";
+  return '<div><h3>'+t("Questions? Comments?")+'</h3><p>'+esc(site.contactNote)+'</p></div>'+
+    '<div class="btn-row">'+btn+(site.contactEmail ? '<span class="copy">'+esc(site.contactEmail)+'</span>' : "")+'</div>';
 }
 function levelHeader(key){
   var b = S().badges[key], L = LEVELS[key];
-  return '<div class="level">'+hex(key,"lg")+'<div>'+
-    '<div class="eyebrow">CEED badge · Level '+L.n+' · '+L.label+'</div>'+
-    '<h1 style="margin-top:8px">'+esc(b.name)+'</h1>'+
-    '<p class="tag">'+esc(b.tagline)+'</p>'+
-    '<div class="facts"><span class="fact"><b>Format</b>'+esc(b.format)+'</span><span class="fact"><b>Time</b>'+esc(b.commitment)+'</span><span class="fact"><b>Requires</b>'+esc(b.prereq)+'</span></div>'+
+  return '<div class="phead"><div class="kicker">'+hex(key,"sm")+'<span class="eyebrow">'+t("CEED badge")+' · '+t("Level {n}",{n:L.n})+' · '+t(L.label)+'</span></div>'+
+    '<h1>'+esc(b.name)+'</h1>'+
+    '<p class="lede">'+esc(b.tagline)+'</p>'+
+    '<dl class="facts"><div><dt>'+t("Format")+'</dt><dd>'+esc(b.format)+'</dd></div><div><dt>'+t("Time")+'</dt><dd>'+esc(b.commitment)+'</dd></div><div><dt>'+t("Requires")+'</dt><dd>'+esc(b.prereq)+'</dd></div></dl>'+
     '<div style="margin-top:12px" class="org">'+edBtn("badge",'data-obj="badges.'+key+'"',"Edit badge details")+'</div>'+
-  '</div></div>';
+  '</div>';
 }
-function earnCard(key){
+function earnBlock(key){
   var b = S().badges[key];
-  return '<div class="card"><h3>How to earn the '+LEVELS[key].label+' badge</h3><ul class="checklist">'+
+  return '<div><h3>'+t("How to earn the {level} badge",{level:t(LEVELS[key].label)})+'</h3><ul class="checklist">'+
     list(b.requirements).map(function(r){return '<li><span>'+esc(r)+'</span></li>';}).join("")+'</ul></div>';
 }
-function nextCard(text, href, label){
-  return '<div class="card"><h3>What comes next</h3><p class="muted" style="margin-top:10px">'+esc(text)+'</p><div class="btn-row" style="margin-top:14px"><a class="btn ghost sm" href="'+href+'">'+esc(label)+' →</a></div></div>';
+function nextBlock(text, href, label){
+  return '<div><h3>'+t("What comes next")+'</h3><p style="margin-top:12px">'+esc(text)+'</p><div class="btn-row" style="margin-top:14px"><a class="btn ghost sm" href="'+href+'">'+esc(label)+' →</a></div></div>';
 }
 
 // Upcoming = entries in "sessions" plus any workshop in the series whose date has not passed.
 function upcoming(s){
   var a = list(s.sessions).slice();
   list(s.workshops).forEach(function(w,i){
-    if (w.date) a.push({id:w.id, title:"Workshop "+(i+1)+": "+w.title, date:w.date, time:w.time, location:w.location, registerUrl:w.registerUrl});
+    if (w.date) a.push({id:w.id, title:t("Workshop {n}: {title}",{n:i+1,title:w.title}), date:w.date, time:w.time, location:w.location, registerUrl:w.registerUrl});
   });
   return a.filter(function(w){return !isPast(w.date);}).sort(byDate);
 }
@@ -1081,17 +1461,17 @@ function renderHome(){
   var s = S(), site = s.site;
   var up = upcoming(s)[0];
   var next = up
-    ? '<div class="card next"><div><div class="eyebrow">Next workshop</div><h3>'+esc(up.title)+'</h3>'+
-        '<div class="meta" style="margin-top:6px"><span class="mono">'+esc(longDate(up.date))+'</span><span class="mono">'+esc(up.time)+'</span><span>'+esc(up.location)+'</span></div></div>'+
-        '<div class="btn-row">'+(url(up.registerUrl)?linkBtn(up.registerUrl,"Register","primary sm"):"")+'<a class="btn ghost sm" href="#workshops">All workshops</a></div></div>'
-    : '<div class="card next"><div><div class="eyebrow">Next workshop</div><p class="muted" style="margin-top:6px">Workshops are held biweekly in STEM 102. The next date is announced on Discord.</p></div><div class="btn-row">'+discordBtn("Get announcements","sm")+'<a class="btn ghost sm" href="#workshops">Workshop slides</a></div></div>';
+    ? '<div class="panel next"><div><div class="eyebrow">'+t("Next workshop")+'</div><h3>'+esc(up.title)+'</h3>'+
+        '<div class="meta" style="margin-top:6px"><span>'+esc(longDate(up.date))+'</span><span>'+esc(up.time)+'</span><span>'+esc(up.location)+'</span></div></div>'+
+        '<div class="btn-row">'+(url(up.registerUrl)?linkBtn(up.registerUrl,t("Register"),"primary sm"):"")+'<a class="btn ghost sm" href="#workshops">'+t("All workshops")+'</a></div></div>'
+    : '<div class="panel next"><div><div class="eyebrow">'+t("Next workshop")+'</div><p style="margin-top:6px">'+t("Workshops are held biweekly in STEM 102. The next date is announced on Discord.")+'</p></div><div class="btn-row">'+discordBtn(t("Get announcements"),"sm")+'<a class="btn ghost sm" href="#workshops">'+t("Workshop slides")+'</a></div></div>';
 
   var tiers = ["beginner","intermediate","advanced"].map(function(k){
     var b = s.badges[k], L = LEVELS[k];
-    return '<article class="tier"><div class="top-row">'+hex(k)+'<div><div class="eyebrow">Level '+L.n+' · '+L.label+'</div><h3>'+esc(b.name)+'</h3></div></div>'+
+    return '<article class="tier"><div class="top-row">'+hex(k)+'<div><div class="eyebrow">'+t("Level {n}",{n:L.n})+' · '+t(L.label)+'</div><h3>'+esc(b.name)+'</h3></div></div>'+
       '<p class="muted">'+esc(b.tagline)+'</p>'+
-      '<dl><dt>Format</dt><dd>'+esc(b.format)+'</dd><dt>Time</dt><dd>'+esc(b.commitment)+'</dd><dt>Requires</dt><dd>'+esc(b.prereq)+'</dd></dl>'+
-      '<a class="go" href="#'+L.view+'">'+(k==="beginner"?"See workshops":k==="intermediate"?"See modules":"See project details")+' →</a></article>';
+      '<dl><dt>'+t("Format")+'</dt><dd>'+esc(b.format)+'</dd><dt>'+t("Time")+'</dt><dd>'+esc(b.commitment)+'</dd><dt>'+t("Requires")+'</dt><dd>'+esc(b.prereq)+'</dd></dl>'+
+      '<a class="go" href="#'+L.view+'">'+t(k==="beginner"?"See workshops":k==="intermediate"?"See modules":"See project details")+' →</a></article>';
   }).join("");
 
   var faqs = list(s.faqs).map(function(f){
@@ -1103,33 +1483,32 @@ function renderHome(){
       '<div class="eyebrow">'+esc(site.heroEyebrow)+'</div>'+
       '<h1 style="margin-top:12px">'+esc(site.heroHeadline)+'</h1>'+
       '<p class="lede">'+esc(site.heroLede)+'</p>'+
-      '<div class="btn-row"><a class="btn primary" href="#modules">Start the online modules</a><a class="btn ghost" href="#workshops">Workshops</a></div>'+
-      '<div class="partner"><span class="eyebrow">An initiative of</span><img class="uo-lockup" src="'+esc(document.querySelector("footer .uo-lockup").getAttribute("src"))+'" alt="uOttawa Faculty of Engineering"></div>'+
-      '<div style="margin-top:14px" class="org">'+edBtn("site",'data-obj="site"',"Edit home page text")+'</div>'+
-    '</div><img class="hero-logo logo-tile" src="'+esc(document.querySelector(".brand img").getAttribute("src"))+'" alt="AI Playground logo: a brain drawn as a playground with a slide, swings and a seesaw"></div>'+
+      '<div class="btn-row"><a class="btn primary" href="#modules">'+t("Start the online modules")+'</a><a class="btn ghost" href="#workshops">'+t("Workshops")+'</a></div>'+
+      '<div class="partner"><span class="eyebrow">'+t("An initiative of")+'</span><img class="uo-lockup" src="'+esc(document.querySelector("footer .uo-lockup").getAttribute("src"))+'" alt="'+t("uOttawa Faculty of Engineering")+'"></div>'+
+      '<div style="margin-top:14px" class="org">'+edBtn("site",'data-obj="site"',"Edit site text and links")+'</div>'+
+    '</div><img class="hero-logo logo-tile" src="'+esc(document.querySelector(".brand img").getAttribute("src"))+'" alt="'+t("AI Playground logo: a brain drawn as a playground with a slide, swings and a seesaw")+'"></div>'+
     next+
-    '<div id="pathway"><div class="sec-head"><div><h2>Three levels, one path</h2><p>Each level builds on the one before it. Finish a level to earn its CEED badge and unlock the next.</p></div></div><div class="path">'+tiers+'</div></div>'+
-    '<div><div class="sec-head"><div><h2>Questions</h2></div></div><div class="faq">'+(faqs||'<div class="empty">No questions yet.</div>')+addBtn("faq","faqs","Add question")+'</div></div>'+
-    communityCard();
+    '<div id="pathway">'+secHead(t("Three levels, one path"), t("Each level builds on the one before it. Finish a level to earn its CEED badge and unlock the next."))+'<div class="path">'+tiers+'</div></div>'+
+    '<div>'+secHead(t("Questions"))+'<div class="faq">'+(faqs||'<div class="empty">'+t("No questions yet.")+'</div>')+'</div>'+addBtn("faq","faqs","Add question")+'</div>';
 }
 
 // ---------- WORKSHOPS ----------
 function wsItem(w, past){
   var x = pd(w.date);
-  var dateTile = x ? '<div class="date" aria-hidden="true"><span class="m">'+MON[x.getMonth()]+'</span><span class="d">'+x.getDate()+'</span><span class="y">'+x.getFullYear()+'</span></div>'
-                   : '<div class="date" aria-hidden="true"><span class="m">TBA</span><span class="d">–</span></div>';
-  var upd = w.slidesUpdated ? '<span class="upd">Slides updated '+esc(shortDate(w.slidesUpdated))+'</span>' : "";
+  var dateTile = x ? '<div class="date" aria-hidden="true"><span class="m">'+MON[LANG][x.getMonth()]+'</span><span class="d">'+x.getDate()+'</span><span class="y">'+x.getFullYear()+'</span></div>'
+                   : '<div class="date" aria-hidden="true"><span class="m">'+t("TBA")+'</span><span class="d">–</span></div>';
+  var upd = w.slidesUpdated ? '<span class="upd">'+t("Slides updated {date}",{date:esc(shortDate(w.slidesUpdated))})+'</span>' : "";
   var p = imgSrc(w.poster), poster = "";
   if (p){
-    var im = '<img src="'+esc(p)+'" alt="Event poster for '+esc(w.title)+'" loading="lazy">';
-    poster = /^data:/.test(p) ? '<span class="poster">'+im+'</span>' : '<a class="poster" href="'+esc(p)+'" target="_blank" rel="noopener" title="Open the full poster">'+im+'</a>';
+    var im = '<img src="'+esc(p)+'" alt="'+t("Event poster for {title}",{title:esc(w.title)})+'" loading="lazy">';
+    poster = /^data:/.test(p) ? '<span class="poster">'+im+'</span>' : '<a class="poster" href="'+esc(p)+'" target="_blank" rel="noopener" title="'+t("Open the full poster")+'">'+im+'</a>';
   }
   var acts = past
-    ? linkBtn(w.slidesUrl,"Slides","primary sm","Slides coming soon")+linkBtn(w.materialsUrl,"Code & notebook","ghost sm","Materials coming soon")
-    : (url(w.registerUrl)?linkBtn(w.registerUrl,"Register","primary sm"):"")+(url(w.slidesUrl)?linkBtn(w.slidesUrl,"Slides","ghost sm"):"")+(url(w.materialsUrl)?linkBtn(w.materialsUrl,"Code & notebook","ghost sm"):"");
+    ? linkBtn(w.slidesUrl,t("Slides"),"primary sm",t("Slides coming soon"))+linkBtn(w.materialsUrl,t("Code & notebook"),"ghost sm",t("Materials coming soon"))
+    : (url(w.registerUrl)?linkBtn(w.registerUrl,t("Register"),"primary sm"):"")+(url(w.slidesUrl)?linkBtn(w.slidesUrl,t("Slides"),"ghost sm"):"")+(url(w.materialsUrl)?linkBtn(w.materialsUrl,t("Code & notebook"),"ghost sm"):"");
   return '<article class="ws">'+dateTile+
     '<div class="body"><h3>'+esc(w.title)+'</h3>'+
-      '<div class="meta"><span class="mono">'+esc(longDate(w.date))+'</span><span class="mono">'+esc(w.time)+'</span><span>'+esc(w.location)+'</span></div>'+
+      '<div class="meta"><span>'+esc(longDate(w.date))+'</span><span>'+esc(w.time)+'</span><span>'+esc(w.location)+'</span></div>'+
       (w.summary?'<p class="muted">'+esc(w.summary)+'</p>':"")+chips(w.topics)+upd+itemEd("workshop","sessions",w.id,false)+
     '</div><div class="acts">'+acts+poster+'</div></article>';
 }
@@ -1137,21 +1516,24 @@ function matHref(u){ u = String(u||"").trim(); return /^(https?:\/\/|workshops\/
 function wkItem(w, i){
   var mats = list(w.materials).map(function(m){
     var h = matHref(m.url); if (!h) return "";
-    return '<li><a href="'+esc(h)+'" target="_blank" rel="noopener"><span class="kind">'+esc(m.kind||"Slides")+'</span><span class="t">'+esc(m.title)+'</span><span class="note">'+esc(m.note||"")+' ↗</span></a></li>';
+    return '<li><a href="'+esc(h)+'" target="_blank" rel="noopener" title="'+esc(t(m.kind||"Slides"))+'"><span class="t">'+esc(m.title)+'</span><span class="note">'+esc(m.note||t(m.kind||"Slides"))+' ↗</span></a></li>';
   }).join("");
-  return '<article class="wk" id="'+esc(w.id)+'"><span class="n" aria-hidden="true">'+(i+1)+'</span><div><div class="eyebrow">Workshop '+(i+1)+(pd(w.date)?' · '+esc(longDate(w.date)):'')+'</div><h3>'+esc(w.title)+'</h3>'+
-    (w.summary?'<p class="muted" style="margin-top:6px">'+esc(w.summary)+'</p>':"")+
-    (mats?'<ul class="mats">'+mats+'</ul>':'<p class="muted" style="margin-top:8px">Materials coming soon.</p>')+'</div></article>';
+  return '<article class="wk" id="'+esc(w.id)+'"><span class="num" aria-hidden="true">'+(i+1)+'</span>'+
+    '<div><h3>'+esc(w.title)+'</h3><div class="when">'+t("Workshop {n}",{n:i+1})+(pd(w.date)?' · '+esc(longDate(w.date)):'')+'</div>'+
+    (w.summary?'<p class="muted small" style="margin-top:6px">'+esc(w.summary)+'</p>':"")+'</div>'+
+    (mats?'<ul class="mats">'+mats+'</ul>':'<p class="muted small">'+t("Materials coming soon.")+'</p>')+'</article>';
 }
 function renderWorkshops(){
   var s = S(), up = upcoming(s);
   var series = list(s.workshops);
   return announce()+levelHeader("beginner")+
-    '<div><div class="sec-head"><div><h2>Upcoming sessions</h2><p>Workshops are held biweekly in STEM 102 and are open to all uOttawa students. Bring a laptop.</p></div></div>'+
-      '<div class="list">'+(up.map(function(w){return wsItem(w,false);}).join("")||'<div class="empty"><span>The next date will be announced on Discord and posted here.</span>'+discordBtn("Get announcements on Discord","sm")+'</div>')+addBtn("workshop","sessions","Add session")+'</div></div>'+
-    '<div><div class="sec-head"><div><h2>Workshop slides and materials</h2><p>Slides and notebooks from each workshop, so you can catch up or review.</p></div></div>'+
-      '<div class="list">'+(series.map(wkItem).join("")||'<div class="empty">Slides appear here after each workshop.</div>')+'</div></div>'+
-    '<div class="earn">'+earnCard("beginner")+nextCard("With the Beginner badge, continue with the online modules: short interactive activities you can do at your own pace.","#modules","See the online modules")+'</div>';
+    '<div>'+secHead(t("Upcoming sessions"), t("Workshops are held biweekly in STEM 102 and are open to all uOttawa students. Bring a laptop."))+
+      (up.length ? '<div class="rows">'+up.map(function(w){return wsItem(w,false);}).join("")+'</div>'
+                 : '<div class="panel next"><div><p>'+t("The next date will be announced on Discord and posted here.")+'</p></div>'+discordBtn(t("Get announcements on Discord"),"sm")+'</div>')+
+      addBtn("workshop","sessions","Add session")+'</div>'+
+    '<div>'+secHead(t("Workshop slides and materials"), t("Slides and notebooks from each workshop, so you can catch up or review."))+
+      (series.length ? '<div class="rows">'+series.map(wkItem).join("")+'</div>' : '<div class="empty">'+t("Slides appear here after each workshop.")+'</div>')+'</div>'+
+    '<div class="panel duo">'+earnBlock("beginner")+nextBlock(t("With the Beginner badge, continue with the online modules: short interactive activities you can do at your own pace."),"#modules",t("See the online modules"))+'</div>';
 }
 
 // ---------- MODULES ----------
@@ -1170,54 +1552,56 @@ function moduleStats(m, prog){
   var done = ready.filter(function(a){return prog[actKey(m,a)];}).length;
   return {total:acts.length, ready:ready.length, done:done};
 }
+function progress(done, ready, label){
+  var pct = ready ? Math.round(done/ready*100) : 0;
+  return '<span class="mprog"><span class="bar"><i style="width:'+pct+'%"></i></span><span>'+label+'</span></span>';
+}
 function renderModules(){
   var mods = list(S().modules), prog = getProg();
   var tot = 0, dn = 0;
-  var cards = mods.map(function(m,i){
+  var rows = mods.map(function(m,i){
     var st = moduleStats(m,prog); tot += st.ready; dn += st.done;
-    var im = imgSrc(m.image);
-    var pct = st.ready ? Math.round(st.done/st.ready*100) : 0;
-    return '<a class="mcard" href="#'+esc(m.id)+'"><div class="mvis">'+(im?'<img src="'+esc(im)+'" alt="">':CIRCUIT_SVG)+'<span class="num">'+(i+1)+'</span><span class="cnt">'+st.total+' activit'+(st.total===1?"y":"ies")+'</span></div>'+
-      '<div class="mbody"><h3>'+esc(m.title)+'</h3>'+
-      (st.ready ? '<div class="mprog"><span class="bar"><i style="width:'+pct+'%"></i></span><span>'+st.done+'/'+st.ready+' done</span></div>' : '<span class="soon">Coming soon</span>')+
-      '</div></a>';
+    return '<a class="mrow" href="#'+esc(m.id)+'"><span class="num" aria-hidden="true">'+(i+1)+'</span>'+
+      '<div><h3>'+esc(m.title)+'</h3>'+(m.summary?'<p>'+esc(m.summary)+'</p>':'')+'</div>'+
+      '<div class="side"><span>'+t(st.total===1?"{n} activity":"{n} activities",{n:st.total})+'</span>'+
+      (st.ready ? progress(st.done, st.ready, t("{a}/{b} done",{a:st.done,b:st.ready})) : '<span class="soon">'+t("Coming soon")+'</span>')+'</div>'+
+      '<span class="arrow" aria-hidden="true">→</span></a>';
   }).join("");
-  var pct = tot ? Math.round(dn/tot*100) : 0;
   return announce()+levelHeader("intermediate")+
-    '<div><div class="sec-head"><div><h2>Modules</h2><p>The topics are organized as modules. Open one to see its activities; each activity opens in a new tab. Check back regularly as new modules are added.</p></div>'+
-      '<div class="mprog" style="min-width:220px"><span class="bar"><i style="width:'+pct+'%"></i></span><span>'+dn+' of '+tot+' activities done</span></div></div>'+
-      '<div class="mgrid">'+(cards||'<div class="empty">Modules will be posted here.</div>')+'</div><div style="margin-top:12px">'+addBtn("module","modules","Add module")+'</div>'+
-      '<p class="tip" style="margin-top:12px">Your "done" ticks are saved in this browser only.</p></div>'+
-    communityCard()+
-    '<div class="earn">'+earnCard("intermediate")+'<div class="card"><h3>Finished every module?</h3><p class="muted" style="margin-top:10px">Submit the completion form to receive the Intermediate badge. You can then propose a proficiency project.</p><div class="btn-row" style="margin-top:14px">'+linkBtn(S().site.completionUrl,"Submit completion form","primary sm","Completion form coming soon")+'<a class="btn ghost sm" href="#project">Proficiency project →</a></div></div></div>';
+    '<div>'+secHead(t("Modules"), t("The topics are organized as modules. Open one to see its activities; each activity opens in a new tab. Check back regularly as new modules are added."),
+        '<div style="min-width:240px">'+progress(dn, tot, t("{a} of {b} activities done",{a:dn,b:tot}))+'</div>')+
+      (rows ? '<div class="rows">'+rows+'</div>' : '<div class="empty">'+t("Modules will be posted here.")+'</div>')+addBtn("module","modules","Add module")+
+      '<p class="tip">'+t("Your \"done\" ticks are saved in this browser only.")+'</p></div>'+
+    '<div class="panel duo">'+earnBlock("intermediate")+'<div><h3>'+t("Finished every module?")+'</h3><p style="margin-top:12px">'+t("Submit the completion form to receive the Intermediate badge. You can then propose a proficiency project.")+'</p><div class="btn-row" style="margin-top:14px">'+linkBtn(S().site.completionUrl,t("Submit completion form"),"primary sm",t("Completion form coming soon"))+'<a class="btn ghost sm" href="#project">'+t("Proficiency project")+' →</a></div></div></div>';
 }
 function renderModule(id){
   var mods = list(S().modules), idx = -1;
   mods.forEach(function(m,i){ if(m.id===id) idx=i; });
-  if (idx<0) return '<div class="empty">This module was not found. <a href="#modules">Back to all modules</a></div>';
-  var m = mods[idx], prog = getProg(), st = moduleStats(m,prog);
+  if (idx<0) return '<div class="empty">'+t("This module was not found.")+' <a href="#modules">'+t("Back to all modules")+'</a></div>';
+  var m = mods[idx], prog = getProg(), st = moduleStats(m,prog), im = imgSrc(m.image);
   var acts = list(m.activities).map(function(a){
     var href = actHref(a), k = actKey(m,a), d = !!prog[k];
     var right = href
-      ? '<a class="btn primary sm" href="'+esc(href)+'" target="_blank" rel="noopener" data-open="'+esc(k)+'">Start activity ↗</a><label class="donebox"><input type="checkbox" data-done="'+esc(k)+'" id="done-'+esc(k.replace(/[^a-z0-9]/gi,"-"))+'"'+(d?" checked":"")+'> Done</label>'
-      : '<span class="btn ghost sm" aria-disabled="true">'+(a.path?"Plays on the published site":"Coming soon")+'</span>';
-    return '<article class="act'+(d?" done":"")+'"><span class="code">'+esc(a.code)+'</span><div><h3>'+esc(a.title)+'</h3>'+(a.slides?'<div class="sub">Interactive · '+a.slides+' slides</div>':'')+'</div><div class="right">'+right+'</div></article>';
+      ? '<a class="btn primary sm" href="'+esc(href)+'" target="_blank" rel="noopener" data-open="'+esc(k)+'">'+t("Start activity")+' ↗</a><label class="donebox"><input type="checkbox" data-done="'+esc(k)+'" id="done-'+esc(k.replace(/[^a-z0-9]/gi,"-"))+'"'+(d?" checked":"")+'> '+t("Done")+'</label>'
+      : '<span class="btn ghost sm" aria-disabled="true">'+t(a.path?"Plays on the published site":"Coming soon")+'</span>';
+    return '<article class="act'+(d?" done":"")+'"><span class="code">'+esc(a.code)+'</span><div><h3>'+esc(a.title)+'</h3>'+(a.slides?'<div class="sub">'+t("Interactive · {n} slides",{n:a.slides})+'</div>':'')+'</div><div class="right">'+right+'</div></article>';
   }).join("");
   var res = list(m.resources);
-  var resHtml = res.length ? '<div class="card"><h3>Resources consulted</h3><ul class="reslist">'+res.map(function(r){
+  var resHtml = res.length ? '<div><h3>'+t("Resources consulted")+'</h3><ul class="reslist">'+res.map(function(r){
       var u = url(r.replace(/^.*?(https?:\/\/\S+).*$/,"$1"));
       return '<li>'+(u && r.indexOf(u)>=0 ? esc(r.replace(u,"").replace(/[\s:–-]+$/,""))+(r.replace(u,"").trim()?" ":"")+'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a>' : esc(r))+'</li>';
     }).join("")+'</ul></div>' : "";
-  var prev = idx>0 ? '<a class="btn ghost sm" href="#'+esc(mods[idx-1].id)+'">← Module '+idx+'</a>' : '<span></span>';
-  var next = idx<mods.length-1 ? '<a class="btn ghost sm" href="#'+esc(mods[idx+1].id)+'">Module '+(idx+2)+' →</a>' : '<a class="btn ghost sm" href="#modules">All modules</a>';
-  return '<div class="crumb"><a href="#modules">← All modules</a></div>'+
-    '<div class="mhead"><span class="bignum" aria-hidden="true">'+(idx+1)+'</span><div><div class="eyebrow">Module '+(idx+1)+' of '+mods.length+' · CEED Intermediate</div><h1 style="margin-top:8px">'+esc(m.title)+'</h1><p>'+esc(m.summary)+'</p>'+
-      '<div style="margin-top:12px">'+itemEd("module","modules",m.id,true)+'</div></div></div>'+
-    (S().site.activityBase ? "" : '<div class="announce" role="note"><span class="eyebrow">Preview</span><span>This private preview does not include the activity files, so the buttons are inactive. On the published site, each button opens the interactive activity (slides with narration) in a new tab.</span></div>')+
-    '<div><div class="sec-head"><div><h2>Activities</h2><p>Complete the following activities to learn more. Each one opens in a new tab and works on computers and phones.</p></div>'+
-      (st.ready?'<div class="mprog" style="min-width:200px"><span class="bar"><i style="width:'+Math.round(st.done/st.ready*100)+'%"></i></span><span>'+st.done+'/'+st.ready+' done</span></div>':'')+'</div>'+
-      '<div class="acts-list">'+acts+'</div></div>'+
-    communityCard()+resHtml+
+  var prev = idx>0 ? '<a class="btn ghost sm" href="#'+esc(mods[idx-1].id)+'">← '+t("Module {n}",{n:idx})+'</a>' : '<span></span>';
+  var next = idx<mods.length-1 ? '<a class="btn ghost sm" href="#'+esc(mods[idx+1].id)+'">'+t("Module {n}",{n:idx+2})+' →</a>' : '<a class="btn ghost sm" href="#modules">'+t("All modules")+'</a>';
+  return '<div class="crumb"><a href="#modules">← '+t("All modules")+'</a></div>'+
+    '<div class="phead"><div class="kicker">'+hex("intermediate","sm")+'<span class="eyebrow">'+t("Module {n} of {m}",{n:idx+1,m:mods.length})+' · '+t("CEED Intermediate")+'</span></div>'+
+      '<h1>'+esc(m.title)+'</h1><p class="lede">'+esc(m.summary)+'</p>'+(im?'<img class="mimg" src="'+esc(im)+'" alt="">':'')+
+      '<div style="margin-top:12px">'+itemEd("module","modules",m.id,true)+'</div></div>'+
+    (S().site.activityBase ? "" : '<div class="announce" role="note"><span class="eyebrow">'+t("Preview")+'</span><span>'+t("This private preview does not include the activity files, so the buttons are inactive. On the published site, each button opens the interactive activity (slides with narration) in a new tab.")+'</span></div>')+
+    '<div>'+secHead(t("Activities"), t("Complete the following activities to learn more. Each one opens in a new tab and works on computers and phones."),
+        st.ready ? '<div style="min-width:200px">'+progress(st.done, st.ready, t("{a}/{b} done",{a:st.done,b:st.ready}))+'</div>' : '')+
+      '<div class="rows">'+acts+'</div></div>'+
+    resHtml+
     '<div class="pager">'+prev+next+'</div>';
 }
 
@@ -1225,53 +1609,51 @@ function renderModule(id){
 function renderProject(){
   var s = S(), p = s.project;
   var ms = list(s.milestones).map(function(m){
-    return '<li class="'+(isPast(m.due)?"past":"")+'"><span class="due">'+esc(m.due?shortDate(m.due):"Date TBA")+'</span><h3>'+esc(m.name)+'</h3><p class="muted" style="font-size:.92rem">'+esc(m.detail)+'</p>'+itemEd("milestone","milestones",m.id,true)+'</li>';
+    return '<li class="'+(isPast(m.due)?"past":"")+'"><h3>'+esc(m.name)+'</h3><p>'+esc(m.detail)+'</p><span class="due">'+esc(m.due?shortDate(m.due):t("Date TBA"))+'</span>'+itemEd("milestone","milestones",m.id,true)+'</li>';
   }).join("");
   var briefs = list(s.briefs).map(function(b){
-    return '<article class="brief"><span class="area">'+esc(b.area)+'</span><h3>'+esc(b.title)+'</h3><p class="muted">'+esc(b.summary)+'</p>'+chips(b.tools)+(b.data?'<p class="data"><b>Data:</b> '+esc(b.data)+'</p>':"")+itemEd("brief","briefs",b.id,true)+'</article>';
+    return '<article class="brief"><span class="area">'+esc(b.area)+'</span><h3>'+esc(b.title)+'</h3><p>'+esc(b.summary)+'</p>'+chips(b.tools)+(b.data?'<p class="data"><b>'+t("Data:")+'</b> '+esc(b.data)+'</p>':"")+itemEd("brief","briefs",b.id,true)+'</article>';
   }).join("");
   var steps = list(p.steps).map(function(st,i){
     return '<li'+(i===2?' class="key"':'')+'><h3>'+esc(st.title)+'</h3><p>'+esc(st.detail)+'</p></li>';
   }).join("");
-  var deadline = p.applyDeadline ? 'Applications close <b class="mono">'+esc(longDate(p.applyDeadline))+'</b>.' : 'The next application round will be announced on Discord.';
-  var apply = '<div class="card applybar"><div><h3>Apply for a project</h3><p class="muted" style="margin-top:6px">'+deadline+' '+esc(p.applyNote)+'</p></div>'+
-      '<div class="btn-row">'+linkBtn(p.applyUrl,"Apply now","primary","Applications open soon")+discordBtn("Ask on Discord","")+'</div>'+
+  var deadline = p.applyDeadline ? t("Applications close {date}.",{date:'<b>'+esc(longDate(p.applyDeadline))+'</b>'}) : t("The next application round will be announced on Discord.");
+  var apply = '<div class="panel applybar"><div><h3>'+t("Apply for a project")+'</h3><p>'+deadline+' '+esc(p.applyNote)+'</p></div>'+
+      '<div class="btn-row">'+linkBtn(p.applyUrl,t("Apply now"),"primary",t("Applications open soon"))+discordBtn(t("Ask on Discord"),"")+'</div>'+
       '<div class="org">'+edBtn("project",'data-obj="project"',"Edit application and hand-in details")+'</div></div>';
-  var deliver = '<div class="card"><h3>What invited teams hand in</h3><p class="muted" style="margin-top:6px">Team size: '+esc(p.teamSize)+'</p><ul class="checklist">'+
+  var deliver = '<div><h3>'+t("What invited teams hand in")+'</h3><ul class="checklist">'+
       list(p.deliverables).map(function(d){return '<li><span>'+esc(d)+'</span></li>';}).join("")+'</ul>'+
-      '<p class="muted" style="margin-top:14px;font-size:.92rem">'+esc(p.submitNote)+'</p>'+
-      (url(p.submitUrl)?'<div class="btn-row" style="margin-top:12px">'+linkBtn(p.submitUrl,"Submit a milestone","ghost sm")+'</div>':'')+'</div>';
+      '<p class="small" style="margin-top:14px">'+t("Team size: {x}",{x:esc(p.teamSize)})+'. '+esc(p.submitNote)+'</p>'+
+      (url(p.submitUrl)?'<div class="btn-row" style="margin-top:12px">'+linkBtn(p.submitUrl,t("Submit a milestone"),"ghost sm")+'</div>':'')+'</div>';
   return announce()+levelHeader("advanced")+
-    '<div><div class="sec-head"><div><h2>How it works</h2><p>The proficiency project is by invitation. Students who hold the Intermediate badge apply, and the organizers invite the students they can mentor this round.</p></div></div><ol class="steps">'+steps+'</ol></div>'+
+    '<div>'+secHead(t("How it works"), t("The proficiency project is by invitation. Students who hold the Intermediate badge apply, and the organizers invite the students they can mentor this round."))+'<ol class="steps">'+steps+'</ol></div>'+
     apply+
-    '<div class="earn">'+earnCard("advanced")+deliver+'</div>'+
-    '<div><div class="sec-head"><div><h2>Milestones</h2><p>Dates for the next project round are posted here and on Discord.</p></div></div><ol class="timeline">'+(ms||'<li>Milestones will be posted here.</li>')+'</ol><div style="margin-top:12px">'+addBtn("milestone","milestones","Add milestone")+'</div></div>'+
-    '<div><div class="sec-head"><div><h2>Project ideas</h2><p>Starting points that build on the modules. Mention one in your application, adapt it, or propose your own.</p></div></div><div class="briefs">'+(briefs||'<div class="empty">Project ideas will be posted here.</div>')+'</div><div style="margin-top:12px">'+addBtn("brief","briefs","Add project idea")+'</div></div>'+
-    communityCard();
+    '<div class="panel duo">'+earnBlock("advanced")+deliver+'</div>'+
+    '<div>'+secHead(t("Milestones"), t("Dates for the next project round are posted here and on Discord."))+(ms ? '<ol class="timeline rows">'+ms+'</ol>' : '<div class="empty">'+t("Milestones will be posted here.")+'</div>')+addBtn("milestone","milestones","Add milestone")+'</div>'+
+    '<div>'+secHead(t("Project ideas"), t("Starting points that build on the modules. Mention one in your application, adapt it, or propose your own."))+(briefs ? '<div class="briefs">'+briefs+'</div>' : '<div class="empty">'+t("Project ideas will be posted here.")+'</div>')+addBtn("brief","briefs","Add project idea")+'</div>';
 }
 
 // ---------- TEAM ----------
 function initials(n){ return String(n||"").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join("") || "?"; }
 function personCard(x, listKey){
   var named = !!(x.name && x.name.trim()), ph = imgSrc(x.photo), link = url(x.link), bio = list(x.bio);
-  var av = ph ? '<img class="avatar" src="'+esc(ph)+'" alt="'+(named?'Headshot of '+esc(x.name):'')+'" loading="lazy">' : '<span class="avatar" aria-hidden="true">'+esc(named?initials(x.name):"?")+'</span>';
-  return '<article class="person'+(named?"":" tbd")+(bio.length?" bio":"")+'">'+av+'<div><h3>'+(named?esc(x.name):'<span class="muted">Name to come</span>')+'</h3>'+
-    '<div class="who">'+(x.role?'<span class="role">'+esc(x.role)+'</span>':'')+(x.affiliation?'<span class="role">'+esc(x.affiliation)+'</span>':'')+(x.years?'<span class="role mono">'+esc(x.years)+'</span>':'')+'</div>'+
-    (bio.length?'<div class="txt">'+bio.map(function(t){return '<p class="muted">'+esc(t)+'</p>';}).join("")+'</div>':'')+
-    (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">Profile ↗</a>':'')+
-    '<div>'+itemEd("person",listKey,x.id,true)+'</div></div></article>';
+  var av = ph ? '<img class="avatar" src="'+esc(ph)+'" alt="'+(named?t("Headshot of {name}",{name:esc(x.name)}):'')+'" loading="lazy">' : '<span class="avatar" aria-hidden="true">'+esc(named?initials(x.name):"?")+'</span>';
+  return '<article class="person">'+av+
+    '<div class="who"><h3>'+(named?esc(x.name):'<span class="muted">'+t("Name to come")+'</span>')+'</h3>'+
+      (x.role?'<span>'+esc(x.role)+'</span>':'')+(x.affiliation?'<span>'+esc(x.affiliation)+'</span>':'')+(x.years?'<span>'+esc(x.years)+'</span>':'')+
+      (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">'+t("Profile")+' ↗</a>':'')+
+      itemEd("person",listKey,x.id,true)+'</div>'+
+    '<div class="txt">'+bio.map(function(p){return '<p>'+esc(p)+'</p>';}).join("")+'</div></article>';
 }
 function peopleList(arr, listKey, empty){
-  var bios = arr.some(function(x){return list(x.bio).length;});
-  return '<div class="people'+(bios?" bios":"")+'">'+(arr.map(function(x){return personCard(x,listKey);}).join("")||'<div class="empty">'+empty+'</div>')+'</div>';
+  return arr.length ? '<div class="rows">'+arr.map(function(x){return personCard(x,listKey);}).join("")+'</div>' : '<div class="empty">'+empty+'</div>';
 }
 function renderTeam(){
   var s = S(), dirs = list(s.directors), orgs = list(s.organizers), alum = list(s.alumni);
-  return '<div><div class="eyebrow">AI Playground</div><h1 style="margin-top:8px">Team</h1><p class="muted" style="font-size:1.08rem;max-width:62ch;margin-top:10px">The people behind the AI Playground workshops and online modules.</p></div>'+
-    (dirs.length?'<div><div class="sec-head"><div><h2>Directors</h2></div></div>'+peopleList(dirs,"directors","")+'</div>':'')+
-    '<div><div class="sec-head"><div><h2>Members</h2></div></div>'+peopleList(orgs,"organizers","Members will be listed here soon.")+'<div style="margin-top:12px">'+addBtn("person","organizers","Add member")+'</div></div>'+
-    '<div><div class="sec-head"><div><h2>Past instructors and alumni</h2></div></div>'+peopleList(alum,"alumni","Past instructors will be listed here.")+'<div style="margin-top:12px">'+addBtn("person","alumni","Add past member")+'</div></div>'+
-    communityCard("Want to get involved?");
+  return '<div class="phead"><div class="kicker"><span class="eyebrow">AI Playground</span></div><h1>'+t("Team")+'</h1><p class="lede">'+t("The people behind the AI Playground workshops and online modules.")+'</p></div>'+
+    (dirs.length?'<div>'+secHead(t("Directors"))+peopleList(dirs,"directors","")+'</div>':'')+
+    '<div>'+secHead(t("Members"))+peopleList(orgs,"organizers",t("Members will be listed here soon."))+addBtn("person","organizers","Add member")+'</div>'+
+    '<div>'+secHead(t("Past instructors and alumni"))+peopleList(alum,"alumni",t("Past instructors will be listed here."))+addBtn("person","alumni","Add past member")+'</div>';
 }
 
 // ---------- routing ----------
@@ -1290,10 +1672,15 @@ function render(){
   document.getElementById("view-project").innerHTML = r.view==="project" ? renderProject() : "";
   document.getElementById("view-team").innerHTML = r.view==="team" ? renderTeam() : "";
   VIEWS.forEach(function(k){ document.getElementById("view-"+k).hidden = (k!==r.view); });
+  document.getElementById("foot-cta").innerHTML = footCta();
   var navKey = r.view==="module" ? "modules" : r.view;
   document.querySelectorAll("[data-nav]").forEach(function(a){ if(a.getAttribute("data-nav")===navKey) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  var nav = document.querySelector(".nav"), cur = nav && nav.querySelector('[aria-current="page"]');
+  if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - 24; // keep the current tab visible on phones
   var m = r.view==="module" ? list(S().modules).filter(function(x){return x.id===r.id;})[0] : null;
-  document.title = m ? m.title+" · AI Playground" : SRC.title;
+  var NAMES = {workshops:"Workshops", modules:"Online modules", project:"Proficiency project", team:"Team"};
+  document.title = m ? m.title+" · AI Playground" : NAMES[r.view] ? t(NAMES[r.view])+" · AI Playground" : SRC.title;
+  var lb = document.getElementById("langbtn"); if (lb) lb.setAttribute("href","?lang="+(LANG==="fr"?"en":"fr")+(location.hash||""));
   updateBar();
 }
 window.addEventListener("hashchange", function(){ render(); window.scrollTo(0,0); });
@@ -1303,7 +1690,7 @@ var SCHEMA = {
   site:{title:"Site text and links",fields:[["heroEyebrow","Eyebrow line","text"],["heroHeadline","Headline","text"],["heroLede","Intro paragraph","textarea"],["announcement","Announcement banner","textarea","Shown at the top of most pages. Leave empty to hide it."],["discordUrl","Discord invite link","url"],["completionUrl","Module completion form link","url","Microsoft Forms or similar (https://…)."],["contactNote","Questions text","textarea"],["contactEmail","Contact email (optional)","text"]]},
   badge:{title:"Badge details",fields:[["name","Section name","text"],["tagline","Description","textarea"],["format","Format","text"],["commitment","Time commitment","text"],["prereq","Requires","text"],["requirements","How to earn it","list","One requirement per line."]]},
   workshop:{title:"Workshop",fields:[["title","Title","text"],["date","Date","date"],["time","Time","text","For example 14:00–16:00"],["location","Location","text"],["summary","Summary","textarea"],["topics","Topics","list","One per line."],["slidesUrl","Slides link","url","OneDrive, SharePoint or Google Slides share link (https://…)."],["slidesUpdated","Slides last updated","date"],["materialsUrl","Code or notebook link","url"],["registerUrl","Registration link","url"],["poster","Poster image link","text","https://… link to an image, or leave empty."]]},
-  module:{title:"Module",fields:[["title","Title","text"],["summary","Description","textarea"],["activities","Activities","rows","One per line: number | title | activity folder or https:// link | slide count. Example: 1.1 | Comparison of AI Platforms | m1-1 | 14. Leave the folder empty for 'Coming soon'."],["resources","Resources consulted","list","One per line. Include a link if you have one."],["image","Module image link","text","Optional https:// image shown on the module tile."]]},
+  module:{title:"Module",fields:[["title","Title","text"],["summary","Description","textarea"],["activities","Activities","rows","One per line: number | title | activity folder or https:// link | slide count. Example: 1.1 | Comparison of AI Platforms | m1-1 | 14. Leave the folder empty for 'Coming soon'."],["resources","Resources consulted","list","One per line. Include a link if you have one."],["image","Module image link","text","Optional https:// image shown at the top of the module page."]]},
   milestone:{title:"Milestone",fields:[["name","Name","text"],["due","Due date","date"],["detail","Details","textarea"]]},
   brief:{title:"Project idea",fields:[["title","Title","text"],["area","Area","text"],["summary","Summary","textarea"],["tools","Suggested tools","list","One per line."],["data","Data starting point","text"]]},
   faq:{title:"Question",fields:[["q","Question","text"],["a","Answer","textarea"]]},
@@ -1387,8 +1774,9 @@ function buildHtml(data){
 }
 function readOnly(){ readOnlyHit = true; document.getElementById("orgtoggle").hidden = true; setOrg(false); }
 document.addEventListener("click", function(e){
-  var t = e.target.closest("button,a[data-open]");
+  var t = e.target.closest("button,a[data-open],a#langbtn");
   if (!t) return;
+  if (t.id==="langbtn"){ if (e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); if (orgOn) return; setLang(LANG==="fr"?"en":"fr"); return; }
   if (t.dataset.open){ // opening an activity marks nothing; students tick "Done" themselves
     return;
   }
@@ -1446,17 +1834,18 @@ var TICON = {
   dark:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>'
 };
 function getTheme(){ try{ var v = localStorage.getItem(TKEY); return THEMES.indexOf(v)>=0 ? v : "auto"; }catch(e){ return "auto"; } }
-function applyTheme(t){
+function applyTheme(k){
   var r = document.documentElement;
-  if (t==="auto"){ if (HOST_THEME) r.setAttribute("data-theme",HOST_THEME); else r.removeAttribute("data-theme"); }
-  else r.setAttribute("data-theme",t);
+  if (k==="auto"){ if (HOST_THEME) r.setAttribute("data-theme",HOST_THEME); else r.removeAttribute("data-theme"); }
+  else r.setAttribute("data-theme",k);
   var b = document.getElementById("themebtn");
-  b.innerHTML = TICON[t]+'<span>'+TLABEL[t]+'</span>';
-  b.setAttribute("aria-label","Colour theme: "+TLABEL[t]+". Click to change.");
+  b.innerHTML = TICON[k]+'<span>'+t(TLABEL[k])+'</span>';
+  b.setAttribute("aria-label", t("Colour theme: {x}. Click to change.",{x:t(TLABEL[k])}));
 }
 applyTheme(getTheme());
 
 // ---------- boot ----------
+applyLang();
 render();
 if (window.claude && typeof window.claude.use === "function"){
   Promise.all([window.claude.use("user"), window.claude.use("artifact")]).then(function(r){
